@@ -37,7 +37,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-4">
-          <Icon name="search" className="text-[20px]" />
+          
           <Button href="/contact" size="sm" className="max-[1020px]:hidden">
             Get a Free Consultation
           </Button>

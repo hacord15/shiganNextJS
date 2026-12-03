@@ -6,7 +6,19 @@ export type FireContent = {
   title: string;
   text: string;
   image: ImageKey;
-  cards: { id: string; placeholder: "ph-bess" | "ph-gen" | "ph-dc"; image: ImageKey; icon: IconName; title: string; text: string }[];
+  /** main fire-protection page for the banner "Learn More" button */
+  href: string;
+  learnMore: string;
+  cards: {
+    id: string;
+    /** detailed page for this card (change to e.g. "/fire-detection/bess" if you add separate pages) */
+    href: string;
+    placeholder: "ph-bess" | "ph-gen" | "ph-dc";
+    image: ImageKey;
+    icon: IconName;
+    title: string;
+    text: string;
+  }[];
   steps: { n: string; title: string; text: string }[];
   standardsLabel: string;
   standards: string[];
@@ -18,10 +30,12 @@ export async function getFireContent(): Promise<FireContent> {
     title: "Fire safety for places where failure isn't an option.",
     text: "Engineered detection and suppression for high-risk, high-value environments.",
     image: "fire.extinguishers",
+    href: "/fire-detection",
+    learnMore: "Learn More",
     cards: [
-      { id: "bess", placeholder: "ph-bess", image: "fire.bess", icon: "bolt", title: "BESS", text: "Stop thermal runaway, battery fires and spread between racks." },
-      { id: "generators", placeholder: "ph-gen", image: "fire.generator", icon: "flame", title: "Generator systems", text: "Detect and suppress fire from fuel leaks, overheating and electrical faults." },
-      { id: "data-centres", placeholder: "ph-dc", image: "fire.data-centre", icon: "monitor", title: "Data centres", text: "Very early smoke detection and clean-agent suppression to protect IT." },
+      { id: "bess", href: "/fire-detection#bess", placeholder: "ph-bess", image: "fire.bess", icon: "bolt", title: "BESS", text: "Stop thermal runaway, battery fires and spread between racks." },
+      { id: "generators", href: "/fire-detection#generators", placeholder: "ph-gen", image: "fire.generator", icon: "flame", title: "Generator systems", text: "Detect and suppress fire from fuel leaks, overheating and electrical faults." },
+      { id: "data-centres", href: "/fire-detection#data-centres", placeholder: "ph-dc", image: "fire.data-centre", icon: "monitor", title: "Data centres", text: "Very early smoke detection and clean-agent suppression to protect IT." },
     ],
     steps: [
       { n: "01", title: "Risk assessment", text: "Find what can go wrong." },

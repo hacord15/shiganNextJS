@@ -10,6 +10,7 @@ import Solutions from "@/modules/solutions";
 import Stats from "@/modules/stats";
 import Story from "@/modules/story";
 import Testimonials from "@/modules/testimonials";
+import Performance from "@/modules/performance";
 
 /**
  * Home — the full one-page flow (same section order as the original site).
@@ -23,10 +24,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <Solutions />
       <Story />
       <Stats />
-      <Retrofit asset={parseAsset(asset)} basePath="/" calcHref="#calculator" />
+      <Retrofit  />
+       <Performance />
       <Impact />
       <FireSafety />
-      <CalculatorSection />
+      {/* <CalculatorSection /> */}
+         
       <Testimonials />
       <CallToAction />
       <Newsletter />

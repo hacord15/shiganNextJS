@@ -1,28 +1,41 @@
 import type { IconName } from "@/components/ui/Icon";
-import type { AssetKey } from "@/lib/assets";
 import type { ImageKey } from "@/lib/images";
 
-export type RetrofitAsset = {
-  key: AssetKey;
-  desc: string;
-  chips: string[];
-  icon: IconName;
-  /** optional photo from lib/images; falls back to the gradient + icon placeholder */
-  image?: ImageKey;
+export type RetrofitContent = {
+  title: string;
+  learnMore: string;
+  /** one card each; `image` is a single illustration (keys from lib/images/manifest.ts) */
+  mono: { icon: IconName; title: string; text: string; href: string; image: ImageKey };
+  dual: { icon: IconName; title: string; text: string; href: string; image: ImageKey };
+  features: { icon: IconName; color: string; title: string; text?: string }[];
+  calc: { text: string };
 };
-
-export type RetrofitContent = { eyebrow: string; title: string; sub: string; assets: RetrofitAsset[] };
 
 export async function getRetrofitContent(): Promise<RetrofitContent> {
   return {
-    eyebrow: "Retrofitting",
-    title: "Which asset do you want to convert?",
-    sub: "Pick one to see what we do.",
-    assets: [
-      { key: "Trucks", icon: "truck", image: "retrofit.trucks", chips: ["CNG", "LNG", "Dual-fuel"], desc: "Long-haul, logistics and commercial fleets. Run heavy trucks on CNG or LNG and cut the biggest line in your cost sheet: fuel." },
-      { key: "Buses", icon: "bus", chips: ["CNG", "Dual-fuel"], desc: "City, intercity and staff transport fleets. Convert diesel buses to CNG for quieter, cleaner and cheaper operations." },
-      { key: "Vessels", icon: "ship", chips: ["LNG", "Dual-fuel"], desc: "Coastal, inland and harbour vessels. LNG and dual-fuel engine retrofits that lower both emissions and bunker costs." },
-      { key: "Generators", icon: "bolt", chips: ["CNG", "Dual-fuel"], desc: "Standby and prime-power DG sets. Dual-fuel conversion for cleaner, lower-cost power with the same reliability." },
+    title: "Our Retrofitting Solutions",
+    learnMore: "Learn More",
+    mono: {
+      icon: "leaf",
+      title: "Mono-Fuel Solution",
+      text: "Run on a single clean fuel for a simpler, cleaner and cost-efficient operation.",
+      href: "/retrofit-solutions",
+      image: "retrofit.mono",
+    },
+    dual: {
+      icon: "fuel",
+      title: "Dual-Fuel Solution",
+      text: "Operate on a combination of Diesel with CNG or LNG for greater flexibility, performance and higher operational reliability.",
+      href: "/retrofit-solutions",
+      image: "retrofit.dual",
+    },
+    features: [
+      { icon: "gauge", color: "text-brand", title: "Engine Upgrades", text: "(BS-III to BS-IV)" },
+      { icon: "monitor", color: "text-[#9b4de0]", title: "On-Board Diagnostics", text: "(OBD-II)" },
+      { icon: "shield", color: "text-brand", title: "Emission Compliance", text: "(RTO / ICAT / ARAI)" },
+      { icon: "wrench", color: "text-brand", title: "Installation & Testing" },
+      { icon: "headset", color: "text-brand", title: "After-Sales Support" },
     ],
+    calc: { text: "See what retrofitting could save your fleet — estimate fuel savings, emission reduction and ROI." },
   };
 }

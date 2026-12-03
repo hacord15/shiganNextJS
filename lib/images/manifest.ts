@@ -21,6 +21,10 @@ export const IMAGES = {
   "fire.bess": { src: "/images/fire/bess.jpg", alt: "BESS" },
   "fire.generator": { src: "/images/fire/generator.jpg", alt: "Generator" },
   "fire.data-centre": { src: "/images/fire/data-centre.jpg", alt: "Data centre" },
+  "retrofit.mono": { src: "/images/retrofit/mono.png", alt: "Mono-fuel retrofit solution" },
+  "retrofit.dual": { src: "/images/retrofit/dual.png", alt: "Dual-fuel retrofit solution" },
+    "performance.engine": { src: "/images/retrofit/engine.png", alt: "CNG industrial engine" },
+
 
   // /retrofit-solutions page — drop files in /public/images/retrofit-solutions/
   "rs.hero": { src: "/images/retrofit-solutions/hero-truck.jpg", alt: "CNG tanker truck" },

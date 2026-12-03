@@ -8,6 +8,8 @@ import {
   Bus, Calculator, CalendarDays, ChartColumn, ChevronDown, Clock, Cloud,
   Coins, Eye, FileText, Flame, Fuel, Gauge, Leaf, Mail, MapPin, Menu, Monitor, Phone,
   PiggyBank, RotateCcw, Route, Search, ShieldCheck, Ship, Target, Truck, Users, Wrench, X, Zap,
+  MessageCircle,
+  Weight,
 } from "lucide-react";
 
 export const icons = {
@@ -19,10 +21,12 @@ export const icons = {
   chevR: ChevronRight,
   clipboardCheck: ClipboardCheck,
   clipboardList: ClipboardList,
+    weight: Weight,
   headset: Headset,
   minus: Minus,
   plus: Plus,
   bus: Bus,
+  whatsapp: MessageCircle,
   cal: CalendarDays,
   calc: Calculator,
   chart: ChartColumn,
