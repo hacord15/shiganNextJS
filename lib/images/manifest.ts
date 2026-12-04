@@ -22,7 +22,7 @@ export const IMAGES = {
   "fire.generator": { src: "/images/fire/generator.jpg", alt: "Generator" },
   "fire.data-centre": { src: "/images/fire/data-centre.jpg", alt: "Data centre" },
   "retrofit.mono": { src: "/images/retrofit/mono.png", alt: "Mono-fuel retrofit solution" },
-  "retrofit.dual": { src: "/images/retrofit/dual.png", alt: "Dual-fuel retrofit solution" },
+  "retrofit.dual": { src: "/images/retrofit/dual-fuel.png", alt: "Dual-fuel retrofit solution" },
     "performance.engine": { src: "/images/retrofit/engine.png", alt: "CNG industrial engine" },
 
 
