@@ -360,7 +360,6 @@
 //     </>
 //   );
 // }
-
 import AppLink from "@/components/ui/AppLink";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -399,6 +398,7 @@ const content: {
       dark?: boolean;
     }[];
   };
+  kits: { eyebrow: string; title: TitlePart[]; text: string; points: string[]; button: { label: string; href: string } };
   compliance: { title: string[]; text: string; badges: string[][] };
   process: { eyebrow: string; title: TitlePart[]; text: string; steps: { icon: IconName; title: string; text: string }[] };
   faq: { eyebrow: string; title: string[]; image: ImageKey; items: { q: string; a: string }[] };
@@ -419,6 +419,7 @@ const content: {
     { label: "Overview", href: "#overview" },
     { label: "Assets", href: "#assets" },
     { label: "Key factors", href: "#considerations" },
+    { label: "Kit components", href: "#kit-components" },
     { label: "Compliance", href: "#compliance" },
     { label: "Process", href: "#process" },
     { label: "FAQs", href: "#faqs" },
@@ -511,6 +512,14 @@ const content: {
     ],
   },
 
+  kits: {
+    eyebrow: "Kit components",
+    title: [{ text: "The " }, { text: "Kit Components", accent: true }, { text: " Behind Every Retrofit" }],
+    text: "Every conversion is built around a certified kit — the cylinders, regulators, injectors, ECU and wiring that let your engine run safely on CNG, LNG or dual fuel. Explore the full range of components, specifications and compatible models.",
+    points: ["Certified, application-matched kits", "Cylinders, regulators, injectors & ECU", "Genuine spares and service support"],
+    button: { label: "Explore Kit Components", href: "/kit-component" },
+  },
+
   compliance: {
     title: ["Approval &", "Compliance"],
     text: "Our retrofitting solutions are designed and delivered as per applicable government and regulatory standards, ensuring safe and legal operation.",
@@ -577,7 +586,7 @@ function Tick() {
 /* ───────────────────────── PAGE ───────────────────────── */
 
 export default function RetrofitSolutionsPage() {
-  const { hero, toc, intro, assets, considerations, compliance, process, faq, cta } = content;
+  const { hero, toc, intro, assets, considerations, kits, compliance, process, faq, cta } = content;
 
   return (
     <>
@@ -739,6 +748,34 @@ export default function RetrofitSolutionsPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 7 ─ KIT COMPONENTS INTRO (links to the main kit-component page) */}
+      <section id="kit-components" className="scroll-mt-32 py-10">
+        <Container>
+          <div className="grid grid-cols-[1.2fr_1fr] items-center gap-8 rounded-2xl border border-line bg-white p-7 shadow-card max-[900px]:grid-cols-1">
+            <div>
+              <Eyebrow>{kits.eyebrow}</Eyebrow>
+              <h2 className="mt-2 mb-3 text-[clamp(26px,3vw,34px)] leading-[1.15] font-extrabold">
+                <AccentTitle parts={kits.title} />
+              </h2>
+              <p className="text-[14.5px] leading-[1.65] text-ink">{kits.text}</p>
+            </div>
+            <div>
+              <ul className="mb-5 grid gap-2.5">
+                {kits.points.map((p) => (
+                  <li key={p} className="flex gap-2.5 text-[13.5px] leading-[1.4]">
+                    <Tick />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <Button href={kits.button.href}>
+                {kits.button.label} <Icon name="arrow" />
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

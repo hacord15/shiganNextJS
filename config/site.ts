@@ -11,11 +11,14 @@ export const site = {
   phone: "+91 99583 63647",
   phoneHref: "tel:+919958363647",
     /** WhatsApp number: country code + number, digits only (no +, spaces or dashes) */
+    mapQuery: "Shigan TechSolutions,  Sector-8, Alier Road, Bhangrola, IMT Manesar, Gurgaon – 122050, Haryana, India",
   whatsapp: "919999999999",
   whatsappMessage: "Hi Shigan TechSolutions, I would like to know more about retrofitting and fire protection.",
   email: "contact@shigantechsolutions.com",
   address: "Corporate Office, Gurgaon, Haryana, India",
   legal: "© 2026 Shigan TechSolutions Pvt. Ltd.",
+    privacyHref: "/privacy-policy",
+  cookieHref: "/cookie-policy",
   socials: [
     { label: "in", href: "#", name: "LinkedIn" },
     { label: "f", href: "#", name: "Facebook" },

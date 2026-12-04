@@ -3,6 +3,7 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import ImageSlot from "@/components/ui/ImageSlot";
+import PageHero from "@/components/ui/PageHero";
 import { site } from "@/config/site";
 import type { ImageKey } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
@@ -163,7 +164,7 @@ export default function AboutPage() {
   return (
     <>
       {/* 1 ─ HERO */}
-      <section className="relative overflow-hidden bg-[linear-gradient(100deg,#0a111d_0%,#141f2e_55%,#26303d_100%)] text-white">
+      {/* <section className="relative overflow-hidden bg-[linear-gradient(100deg,#0a111d_0%,#141f2e_55%,#26303d_100%)] text-white">
         <div className="absolute top-0 right-0 h-full w-[26%] bg-brand/85 [clip-path:polygon(60%_0,100%_0,100%_100%,10%_100%)] max-[900px]:hidden" aria-hidden="true" />
         <div className="absolute top-0 right-[18%] h-full w-[6%] bg-brand/25 [clip-path:polygon(60%_0,100%_0,40%_100%,0_100%)] max-[900px]:hidden" aria-hidden="true" />
         <Container className="relative z-[2] py-16 max-[900px]:py-11">
@@ -189,7 +190,9 @@ export default function AboutPage() {
             </div>
           </div>
         </Container>
-      </section>
+      </section> */}
+
+      <PageHero eyebrow={hero.badge} title={hero.title.join(" ")} text={hero.text} />
 
       {/* 2 ─ OUR STORY + MISSION / VISION */}
       <section id="story" className="scroll-mt-24 py-14">

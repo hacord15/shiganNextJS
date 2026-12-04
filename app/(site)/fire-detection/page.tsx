@@ -5,6 +5,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import ImageSlot from "@/components/ui/ImageSlot";
 import type { ImageKey } from "@/lib/images";
+import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Fire Detection & Suppression Systems",
@@ -206,7 +207,7 @@ export default function FireDetectionPage() {
   return (
     <>
       {/* 1 ─ HERO */}
-      <section className="relative overflow-hidden bg-[linear-gradient(100deg,#0b1432_0%,#1a1030_55%,#3a0d16_100%)] text-white">
+      {/* <section className="relative overflow-hidden bg-[linear-gradient(100deg,#0b1432_0%,#1a1030_55%,#3a0d16_100%)] text-white">
         <div className="hero-media absolute inset-y-0 right-0 w-[52%] max-[900px]:w-full max-[900px]:opacity-35" aria-hidden="true">
           <ImageSlot
             id={hero.image}
@@ -248,7 +249,10 @@ export default function FireDetectionPage() {
             </div>
           </div>
         </Container>
-      </section>
+      </section> */}
+   
+   <PageHero eyebrow={hero.badge} title={hero.title.join(" ")} text={hero.text} />
+
 
       {/* 2 ─ WHY SPECIALISED FIRE PROTECTION MATTERS */}
       <section className="py-14">
