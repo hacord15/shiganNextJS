@@ -26,8 +26,9 @@ export async function getRetrofitContent(): Promise<RetrofitContent> {
       icon: "fuel",
       title: "Dual-Fuel Solution",
       text: "Operate on a combination of Diesel with CNG or LNG for greater flexibility, performance and higher operational reliability.",
-      href: "/retrofit-solutions",
       image: "retrofit.dual",
+      href: "/retrofit-solutions",
+      
     },
     features: [
       { icon: "gauge", color: "text-brand", title: "Engine Upgrades", text: "(BS-III to BS-IV)" },
