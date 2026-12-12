@@ -47,11 +47,39 @@ export const pages = {
     description: "Shigan TechSolutions — retrofitting, fuel transformation and fire protection engineering.",
     og: "og.about",
   },
+    "/retrofitting/automobile": {
+    title: "Mono-Fuel CNG Conversion for Cars, Taxis, LCVs & 3-Wheelers",
+    description: "Convert your car, taxi, LCV or 3-wheeler to run on CNG alone — approved kits, RTO support and lower running costs.",
+    og: "og.retrofit-solutions",
+  },
+  "/retrofitting/locomotive": {
+    title: "Dual-Fuel Locomotive Retrofitting (Diesel + LNG/CNG)",
+    description:
+      "Retrofit locomotives to run dual-fuel on diesel and LNG or CNG — with instant diesel fallback, rail-grade safety systems and railway approval support.",
+    og: "og.retrofit-solutions",   // existing key — no new image needed
+  },
   "/contact": {
     title: "Contact",
     description: "Talk to Shigan TechSolutions about your fleet or facility.",
     og: "og.contact",
   },
+  "/technology": {
+  title: "MPFI, Closed-Loop Control, Engine Protection & OBD-II",
+  description:
+    "The control layer behind every retrofit: multi-point fuel injection, closed-loop air-fuel control, ECU-based overheating/over-speed protection and full OBD-II diagnostics.",
+  og: "og.retrofit-solutions",
+},
+"/compliance": {
+  title: "Compliance, Certifications & Partnerships",
+  description:
+    "ICAT certified across 200+ vehicle models, full BS-IV OBD-II compliance and a landmark Indian Railways locomotive conversion partnership — validation you can adopt fleet-wide.",
+  og: "og.retrofit-solutions",   // or reuse "og.about" / "og.retrofit-solutions"
+},
+"/benefits": {
+  title: "Strategic Benefits & OpEx Optimization",
+  description: "Discover how Shigan's green fuel retrofits deliver 25-35% lower operating costs, 10% better fuel efficiency, and rapid CapEx payback.",
+  og: "og.retrofit-solutions", // or add an "og.benefits" key
+},
 } satisfies Record<string, PageSeo>;
 
 export type PagePath = keyof typeof pages;

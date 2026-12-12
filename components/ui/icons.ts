@@ -10,6 +10,19 @@ import {
   PiggyBank, RotateCcw, Route, Search, ShieldCheck, Ship, Target, Truck, Users, Wrench, X, Zap,
   MessageCircle,
   Weight,
+  Tractor,
+  TrainFront,
+  Cpu,
+  CarTaxiFront,
+  Car,
+  Package,
+  Cog,
+  Cylinder,
+  Plug,
+  ShieldAlert,
+  ToggleRight,
+  Waypoints,
+  Activity, // ✅ Added for the automotive page
 } from "lucide-react";
 
 export const icons = {
@@ -21,7 +34,7 @@ export const icons = {
   chevR: ChevronRight,
   clipboardCheck: ClipboardCheck,
   clipboardList: ClipboardList,
-    weight: Weight,
+  weight: Weight,
   headset: Headset,
   minus: Minus,
   plus: Plus,
@@ -44,6 +57,7 @@ export const icons = {
   menu: Menu,
   monitor: Monitor,
   people: Users,
+  users: Users, // ✅ Added to fix Compliance page
   phone: Phone,
   piggy: PiggyBank,
   pin: MapPin,
@@ -53,9 +67,25 @@ export const icons = {
   shield: ShieldCheck,
   ship: Ship,
   target: Target,
+  train: TrainFront,
+  excavator: Tractor,
+  generator: Cpu,
+
+  // automobile retrofit page
+  car: Car,
+  taxi: CarTaxiFront,
   truck: Truck,
+  package: Package,
+  waypoints: Waypoints,
+  toggle: ToggleRight,
+  plug: Plug,
+  alert: ShieldAlert,
+  cpu: Cpu,
+  cylinder: Cylinder,
+  cog: Cog,
   wrench: Wrench,
   x: X,
+  activity: Activity, // ✅ Added for the automotive page
 } as const;
 
 export type IconName = keyof typeof icons;

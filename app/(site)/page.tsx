@@ -3,6 +3,7 @@ import CalculatorSection from "@/modules/calculator";
 import CallToAction from "@/modules/cta";
 import FireSafety from "@/modules/fire-safety";
 import Hero from "@/modules/hero";
+import { getHeroContent } from "@/modules/hero/data";
 import Impact from "@/modules/impact";
 import Newsletter from "@/modules/newsletter";
 import Retrofit from "@/modules/retrofit";
@@ -18,14 +19,17 @@ import Performance from "@/modules/performance";
  */
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset } = await searchParams;
+  
+  const heroData = await getHeroContent();
+
   return (
     <>
-      <Hero />
+      <Hero content={heroData} />
       <Solutions />
       <Story />
       <Stats />
       <Retrofit  />
-       <Performance />
+      <Performance />
       <Impact />
       <FireSafety />
       {/* <CalculatorSection /> */}
