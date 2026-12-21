@@ -42,9 +42,9 @@ export const nav: NavItem[] = [
     children: [
       { label: "Automobile", href: "/retrofit-solutions/automobile" },
       { label: "Locomotive", href: "/retrofit-solutions/locomotive" },
-      { label: "Marine", href: "/marine" },
-      { label: "Off-Highway", href: "/off-highway" },
-      { label: "Gensets", href: "/gensets" },
+      { label: "Marine", href: "/retrofit-solutions/marine" },
+      { label: "Off-Highway", href: "/retrofit-solutions/off-highway" },
+      { label: "Gensets", href: "/retrofit-solutions/gensets" },
 
       { label: "Technology", href: "/retrofit-solutions/technology" },
       { label: "Benefits", href: "/retrofit-solutions/benefits" },
@@ -80,17 +80,16 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Solutions",
     links: [
-      { label: "Retrofitting", href: "/retrofit-solutions" },
-      { label: "Automotive", href: "/automotive" },
-      { label: "Locomotive", href: "/locomotive" },
-      { label: "Marine", href: "/marine" },
-      { label: "Off-Highway", href: "/off-highway" },
-      { label: "Gensets", href: "/gensets" },
+     { label: "Automobile", href: "/retrofit-solutions/automobile" },
+      { label: "Locomotive", href: "/retrofit-solutions/locomotive" },
+      { label: "Marine", href: "/retrofit-solutions/marine" },
+      { label: "Off-Highway", href: "/retrofit-solutions/off-highway" },
+      { label: "Gensets", href: "/retrofit-solutions/gensets" },
 
       { label: "Fire Detection & Suppression", href: "/fire-safety" },
-      { label: "BESS", href: "/fire-safety#bess" },
-      { label: "Generators", href: "/fire-safety#generators" },
-      { label: "Data Centres", href: "/fire-safety#data-centres" },
+      { label: "BESS", href: "/fire-safety/bess" },
+      { label: "Generators", href: "/fire-safety/generators" },
+      { label: "Data Centres", href: "/fire-safety/data-centres" },
     ],
   },
   {

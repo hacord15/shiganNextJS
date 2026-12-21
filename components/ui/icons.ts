@@ -22,7 +22,8 @@ import {
   ShieldAlert,
   ToggleRight,
   Waypoints,
-  Activity, // ✅ Added for the automotive page
+  Activity,
+  Building, // ✅ Added for the About page
 } from "lucide-react";
 
 export const icons = {
@@ -57,7 +58,7 @@ export const icons = {
   menu: Menu,
   monitor: Monitor,
   people: Users,
-  users: Users, // ✅ Added to fix Compliance page
+  users: Users,
   phone: Phone,
   piggy: PiggyBank,
   pin: MapPin,
@@ -85,7 +86,8 @@ export const icons = {
   cog: Cog,
   wrench: Wrench,
   x: X,
-  activity: Activity, // ✅ Added for the automotive page
+  activity: Activity,
+  building: Building, // ✅ Added for the About page
 } as const;
 
 export type IconName = keyof typeof icons;

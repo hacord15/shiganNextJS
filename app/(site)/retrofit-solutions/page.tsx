@@ -380,7 +380,7 @@ const content: {
   hero: { eyebrow: string; title: string; text: string; benefits: { icon: IconName; tone: "red" | "green"; label: string[] }[] };
   toc: { label: string; href: string }[];
   intro: { image: ImageKey; title: TitlePart[]; text: string; card: { title: TitlePart[]; points: string[] } };
-  assets: { eyebrow: string; title: TitlePart[]; items: { icon: IconName; image: ImageKey; title: string; text: string }[] };
+  assets: { eyebrow: string; title: TitlePart[]; items: { icon: IconName; image: ImageKey; title: string; text: string; href: string }[] };
   considerations: {
     eyebrow: string;
     title: TitlePart[];
@@ -394,7 +394,6 @@ const content: {
       chip?: string;
       link?: { label: string; href: string };
       cta?: { label: string; href: string };
-      /** dark highlighted row */
       dark?: boolean;
     }[];
   };
@@ -443,11 +442,43 @@ const content: {
   assets: {
     eyebrow: "Assets we retrofit",
     title: [{ text: "Versatile Retrofitting for " }, { text: "Multiple Assets", accent: true }],
+    // ✅ UPDATED TO 5 SOLUTIONS MATCHING THE NAVBAR
     items: [
-      { icon: "truck", image: "rs.trucks", title: "Trucks", text: "Lower running cost, cleaner & compliant fleet" },
-      { icon: "bus", image: "rs.buses", title: "Buses", text: "Cost-efficient, low-emission public & private transport" },
-      { icon: "ship", image: "rs.vessels", title: "Vessels", text: "Cleaner combustion for marine operations" },
-      { icon: "bolt", image: "rs.generators", title: "Generators", text: "Economical, reliable and lower emission power" },
+      { 
+        icon: "truck", 
+        image: "retrofit.automotive", 
+        title: "Automobile", 
+        text: "Cars, buses, trucks & prime movers",
+        href: "/retrofit-solutions/automobile" 
+      },
+      { 
+        icon: "train", 
+        image: "retrofit.locomotive", 
+        title: "Locomotive", 
+        text: "CNG/LNG dual fuel for rail",
+        href: "/retrofit-solutions/locomotive" 
+      },
+      { 
+        icon: "ship", 
+        image: "retrofit.marine", 
+        title: "Marine", 
+        text: "Commercial & inland vessels",
+        href: "/retrofit-solutions/marine" 
+      },
+      { 
+        icon: "excavator", 
+        image: "retrofit.offHighway", 
+        title: "Off-Highway", 
+        text: "Mining & construction equipment",
+        href: "/retrofit-solutions/off-highway" 
+      },
+      { 
+        icon: "generator", 
+        image: "retrofit.gensets", 
+        title: "Gensets", 
+        text: "Power generation & backup systems",
+        href: "/retrofit-solutions/gensets" 
+      },
     ],
   },
 
@@ -561,7 +592,6 @@ const content: {
 
 /* ───────────────────────── HELPERS ───────────────────────── */
 
-/** Heading with some words in brand red. */
 function AccentTitle({ parts }: { parts: TitlePart[] }) {
   return (
     <>
@@ -574,7 +604,6 @@ function AccentTitle({ parts }: { parts: TitlePart[] }) {
   );
 }
 
-/** Red circular check used in lists. */
 function Tick() {
   return (
     <span className="mt-0.5 grid size-[18px] flex-none place-items-center rounded-full bg-brand text-[11px] text-white">
@@ -590,7 +619,6 @@ export default function RetrofitSolutionsPage() {
 
   return (
     <>
-      {/* 1 ─ PAGE HERO (shared component) */}
       <PageHero eyebrow={hero.eyebrow} title={hero.title} text={hero.text} />
 
       {/* 2 ─ BENEFITS STRIP */}
@@ -609,7 +637,7 @@ export default function RetrofitSolutionsPage() {
         </Container>
       </section>
 
-      {/* 3 ─ ON-THIS-PAGE NAV (sticky, scrolls sideways on mobile) */}
+      {/* 3 ─ ON-THIS-PAGE NAV */}
       <nav aria-label="On this page" className="sticky top-[68px] z-40 border-b border-line bg-white/90 backdrop-blur-[10px]">
         <Container className="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
           {toc.map((t) => (
@@ -624,7 +652,7 @@ export default function RetrofitSolutionsPage() {
         </Container>
       </nav>
 
-      {/* 4 ─ WHAT IS IT + BENEFITS CARD */}
+      {/* 4 ─ WHAT IS IT */}
       <section id="overview" className="scroll-mt-32 py-12">
         <Container className="grid grid-cols-[.9fr_1.1fr_1.1fr] items-center gap-8 max-[1020px]:grid-cols-1">
           <div className="relative min-h-[220px]">
@@ -665,7 +693,7 @@ export default function RetrofitSolutionsPage() {
         </Container>
       </section>
 
-      {/* 5 ─ ASSETS WE RETROFIT */}
+      {/* 5 ─ ASSETS WE RETROFIT (5 Columns) */}
       <section id="assets" className="scroll-mt-32 py-10">
         <Container>
           <Eyebrow>{assets.eyebrow}</Eyebrow>
@@ -673,24 +701,37 @@ export default function RetrofitSolutionsPage() {
             <AccentTitle parts={assets.title} />
           </h2>
           <span className="mt-3 mb-7 block h-[3px] w-[60px] bg-brand" />
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+          
+          {/* Changed to 5 columns on desktop */}
+          <div className="grid grid-cols-5 gap-4 max-[1100px]:grid-cols-3 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
             {assets.items.map((a) => (
-              <div key={a.title} className="overflow-hidden rounded-xl bg-white shadow-card">
-                <ImageSlot id={a.image} sizes="(max-width: 900px) 50vw, 280px" icon={a.icon} className="h-[130px] !rounded-none bg-[linear-gradient(135deg,#cfd8e4,#eef1f6)]" />
+              <AppLink 
+                key={a.title} 
+                href={a.href}
+                className="group block overflow-hidden rounded-xl bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="overflow-hidden">
+                  <ImageSlot 
+                    id={a.image} 
+                    sizes="(max-width: 900px) 50vw, 240px" 
+                    icon={a.icon} 
+                    className="h-[130px] !rounded-none bg-[linear-gradient(135deg,#cfd8e4,#eef1f6)] transition-transform duration-500 group-hover:scale-105" 
+                  />
+                </div>
                 <div className="flex gap-3 p-4">
-                  <Icon name={a.icon} className="mt-0.5 text-[34px] text-brand" />
+                  <Icon name={a.icon} className="mt-0.5 shrink-0 text-[30px] text-brand" />
                   <div>
-                    <h3 className="text-[17px]">{a.title}</h3>
-                    <p className="text-[13px] leading-[1.4] text-muted">{a.text}</p>
+                    <h3 className="text-[16px] font-bold text-navy group-hover:text-brand">{a.title}</h3>
+                    <p className="text-[12.5px] leading-[1.4] text-muted">{a.text}</p>
                   </div>
                 </div>
-              </div>
+              </AppLink>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 6 ─ KEY FACTORS (7 short explainer sections) */}
+      {/* 6 ─ KEY FACTORS */}
       <section id="considerations" className="scroll-mt-32 bg-[#f6f7fa] py-14">
         <Container>
           <div className="mb-8 text-center">
@@ -710,7 +751,6 @@ export default function RetrofitSolutionsPage() {
                   t.dark ? "bg-[#1e2a3a] text-white" : "border border-line bg-white shadow-card"
                 }`}
               >
-                {/* left: number, icon, topic */}
                 <div className="flex items-start gap-4">
                   <span className={`text-[46px] leading-none font-extrabold ${t.dark ? "text-[#ff8a95]" : "text-brand/25"}`}>0{i + 1}</span>
                   <div className="pt-1">
@@ -722,7 +762,6 @@ export default function RetrofitSolutionsPage() {
                   </div>
                 </div>
 
-                {/* right: explanation + key points */}
                 <div>
                   <p className={`mb-4 text-[14.5px] leading-[1.65] ${t.dark ? "text-white/85" : "text-ink"}`}>{t.summary}</p>
                   <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 max-[620px]:grid-cols-1">
@@ -752,7 +791,7 @@ export default function RetrofitSolutionsPage() {
         </Container>
       </section>
 
-      {/* 7 ─ KIT COMPONENTS INTRO (links to the main kit-component page) */}
+      {/* 7 ─ KIT COMPONENTS INTRO */}
       <section id="kit-components" className="scroll-mt-32 py-10">
         <Container>
           <div className="grid grid-cols-[1.2fr_1fr] items-center gap-8 rounded-2xl border border-line bg-white p-7 shadow-card max-[900px]:grid-cols-1">
@@ -840,7 +879,7 @@ export default function RetrofitSolutionsPage() {
         </Container>
       </section>
 
-      {/* 10 ─ FAQs (native <details>: no client JS) */}
+      {/* 10 ─ FAQs */}
       <section id="faqs" className="scroll-mt-32 py-10">
         <Container className="grid grid-cols-[1fr_1.5fr] items-center gap-8 max-[1020px]:grid-cols-1">
           <div className="flex items-center gap-6">

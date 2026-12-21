@@ -80,6 +80,26 @@ export const pages = {
   description: "Discover how Shigan's green fuel retrofits deliver 25-35% lower operating costs, 10% better fuel efficiency, and rapid CapEx payback.",
   og: "og.retrofit-solutions", // or add an "og.benefits" key
 },
+"/retrofit-solutions/gensets": {
+  title: "Mono-Fuel & Dual-Fuel Genset Retrofitting",
+  description:
+    "Retrofit standby and prime-power generators to run on CNG or LNG — with diesel fallback, lower emissions, quieter operation and full compliance support.",
+  og: "og.retrofit-solutions",
+},
+"/retrofit-solutions/off-highway": {
+  title: "Dual-Fuel Retrofitting for Off-Highway Equipment",
+  description:
+    "Convert dumpers, excavators, loaders and cranes to dual-fuel CNG/LNG — retaining full power, diesel fallback and ruggedised safety for harsh sites.",
+  og: "og.retrofit-solutions",
+  
+},
+"/retrofit-solutions/marine": {
+  title: "Marine Retrofit: Dual-Fuel & Mono-Fuel LNG/CNG",
+  description:
+    "Retrofit commercial and inland vessels to run on LNG or CNG — class-approved safety, on-deck storage, dual-fuel fallback and sea-trial validation.",
+  og: "og.retrofit-solutions",
+  
+},
 } satisfies Record<string, PageSeo>;
 
 export type PagePath = keyof typeof pages;
