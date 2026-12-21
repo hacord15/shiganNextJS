@@ -304,7 +304,7 @@ export default function AutomotiveRetrofitPage() {
               ))}
             </ul>
           </div>
-          <p className="mt-4 text-[12px] italic text-muted">{benefits.note}</p>
+          {/* <p className="mt-4 text-[12px] italic text-muted">{benefits.note}</p> */}
         </Container>
       </section>
 

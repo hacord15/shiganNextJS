@@ -13,9 +13,8 @@ export default async function Testimonials({
   const marqueeLogos = Array.from({ length: COPIES }, () => c.logos).flat();
 
   return (
-    <section className={logosOnly ? "py-10" : "pt-[50px] pb-[30px]"}>
+    <section className={logosOnly ? "py-4" : "pt-[50px] pb-[30px]"}>
       <Container>
-        {/* Only show the title/sub when NOT logosOnly */}
         {!logosOnly && (
           <>
             <h2 className="mb-1 text-[28px] font-extrabold">{c.title}</h2>
@@ -25,9 +24,12 @@ export default async function Testimonials({
         )}
 
         <div className={logosOnly ? "text-center" : "mt-[34px] text-center"}>
-          <small className="mb-8 block text-[13px] font-semibold uppercase tracking-[.08em] text-muted">
-            {c.trustedLabel}
-          </small>
+          <div className="mb-8 flex flex-col items-center">
+            <h3 className="text-[clamp(20px,2.4vw,26px)] font-extrabold tracking-[-.01em] text-navy">
+              {c.trustedLabel}
+            </h3>
+            <span className="mt-2 block h-[3px] w-[56px] rounded-full bg-brand" />
+          </div>
 
           <div className="marquee group relative overflow-hidden">
             <div className="marquee-track flex w-max items-center gap-[62px]">

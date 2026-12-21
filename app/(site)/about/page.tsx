@@ -1273,9 +1273,12 @@ export default function AboutPage() {
 
           {/* COMPONENTS MANUFACTURED BY SQT */}
           <div>
-            <h3 className="mb-6 text-center text-[14px] font-extrabold uppercase tracking-[.08em] text-muted">
-              {oemStrength.componentsLabel}
-            </h3>
+            <div className="mb-8 flex flex-col items-center">
+              <h3 className="text-center text-[clamp(20px,2.4vw,26px)] font-extrabold tracking-[-.01em] text-navy">
+                {oemStrength.componentsLabel}
+              </h3>
+              <span className="mt-2 block h-[3px] w-[56px] rounded-full bg-brand" />
+            </div>
             <div className="grid grid-cols-3 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
               {oemStrength.components.map((c) => (
                 <div
