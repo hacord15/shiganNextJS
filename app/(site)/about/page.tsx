@@ -1008,37 +1008,33 @@ const content = {
         cta: "",
         note: "Mono-fuel & dual-fuel retrofit solutions across automotive, locomotive, marine, off-highway and industrial applications.",
         image: "about.group.tech" as ImageKey,
-        logo: "logo.shigan.tech" as ImageKey,
       },
       {
         name: "Shigan Quantum Technologies (SQT)",
         role: "Components for OEMs",
         current: false,
-        href: "#oem-strength",
+        href: "https://www.shiganquantum.com/",
         cta: "Visit →",
         note: "Designs and manufactures CNG/LNG components for leading OEMs.",
         image: "about.group.sqt" as ImageKey,
-        logo: "logo.shigan.sqt" as ImageKey,
       },
       {
         name: "Shigan Industries",
         role: "Precision manufacturer",
         current: false,
-        href: "#network",
+        href: "https://www.shiganindustries.com/en",
         cta: "Visit →",
         note: "Group manufacturing and precision industrial capabilities.",
         image: "about.group.industries" as ImageKey,
-        logo: "logo.shigan.industries" as ImageKey,
       },
       {
         name: "Shigan Electronics",
         role: "Electronics mfg.",
         current: false,
-        href: "#network",
+        href: "https://www.shiganelectronics.com/en",
         cta: "Visit →",
         note: "Electronics manufacturing and EV components (Jhajjar, planned 2026–27).",
         image: "about.group.electronics" as ImageKey,
-        logo: "logo.shigan.electronics" as ImageKey,
       },
     ],
   },
@@ -1191,7 +1187,7 @@ export default function AboutPage() {
                 {group.label}
               </span>
               <h2 className="mt-2 text-[clamp(22px,2.6vw,30px)] font-extrabold text-navy">
-                Part of the Shigan Group
+                Our Group Companies
               </h2>
             </div>
             <span className="rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-bold text-navy shadow-sm">
@@ -1216,16 +1212,6 @@ export default function AboutPage() {
                     className="h-[130px] w-full !rounded-none bg-[linear-gradient(135deg,#cfd8e4,#eef1f6)]"
                     iconClassName="text-[42px] text-slate-400"
                   />
-                  <div className="absolute bottom-3 left-3 grid size-12 place-items-center overflow-hidden rounded-xl border border-white/60 bg-white p-1.5 shadow-md">
-                    <ImageSlot
-                      id={e.logo}
-                      sizes="48px"
-                      icon="building"
-                      fit="contain"
-                      className="h-full w-full !rounded-none bg-transparent"
-                      iconClassName="text-[20px] text-brand"
-                    />
-                  </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
@@ -1244,6 +1230,8 @@ export default function AboutPage() {
                   {e.cta && (
                     <AppLink
                       href={e.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-navy hover:text-brand"
                     >
                       {e.cta}
@@ -1278,12 +1266,12 @@ export default function AboutPage() {
             />
           </figure>
 
-          {/* LOGOS OPEN (No box/section wrapper) */}
+          {/* LOGOS OPEN */}
           <div className="mb-12">
             <Testimonials logosOnly />
           </div>
 
-          {/* COMPONENTS MANUFACTURED BY SQT (Open, no box/section wrapper) */}
+          {/* COMPONENTS MANUFACTURED BY SQT */}
           <div>
             <h3 className="mb-6 text-center text-[14px] font-extrabold uppercase tracking-[.08em] text-muted">
               {oemStrength.componentsLabel}
@@ -1309,20 +1297,6 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-
-          {/* SIMPLE PLAIN-TEXT STEPPER */}
-          {/* <div className="mt-8 border-t border-line pt-6">
-            <ol className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[15px] font-extrabold text-navy">
-              {oemStrength.chain.map((step, i) => (
-                <li key={step} className="flex items-center gap-6">
-                  <span>{step}</span>
-                  {i < oemStrength.chain.length - 1 && (
-                    <Icon name="arrow" className="text-[18px] text-brand" />
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div> */}
         </Container>
       </section>
 

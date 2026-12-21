@@ -5,6 +5,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
+import Testimonials from "@/modules/testimonials";
 
 export const metadata = pageMetadata("/retrofitting/automobile");
 
@@ -473,7 +474,9 @@ export default function AutomotiveRetrofitPage() {
 
           {/* 4 real OEM logos - Larger, open */}
           <div className="mb-10 flex flex-wrap items-center gap-8">
-            <span className="text-[12.5px] font-extrabold uppercase tracking-[.08em] text-muted">
+
+            <Testimonials logosOnly />
+            {/* <span className="text-[12.5px] font-extrabold uppercase tracking-[.08em] text-muted">
               Trusted by:
             </span>
             {components.oems.map((oem) => (
@@ -481,7 +484,7 @@ export default function AutomotiveRetrofitPage() {
                 key={oem.name}
                 className="flex h-[72px] items-center justify-center"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+               
                 <img
                   src={oem.src}
                   alt={oem.name}
@@ -489,7 +492,7 @@ export default function AutomotiveRetrofitPage() {
                   loading="lazy"
                 />
               </div>
-            ))}
+            ))} */}
           </div>
 
           {/* Component images - Open, bigger */}

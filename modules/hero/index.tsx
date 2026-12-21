@@ -414,7 +414,7 @@ export default function Hero({ content }: { content: HeroContent }) {
             aria-hidden="true"
           />
 
-          <div className={`absolute bottom-[150px] z-[3] flex gap-3 ${rightAligned} max-[1100px]:hidden`} aria-hidden="true">
+          {/* <div className={`absolute bottom-[150px] z-[3] flex gap-3 ${rightAligned} max-[1100px]:hidden`} aria-hidden="true">
             {chips.map((x) => (
               <div key={x.label} className={chip}>
                 <Icon name={x.icon} className="text-[28px] text-brand" />
@@ -424,7 +424,7 @@ export default function Hero({ content }: { content: HeroContent }) {
                 </div>
               </div>
             ))}
-          </div>
+          </div> */}
 
           {/* SLIDER CONTROLS */}
           {n > 1 && (
