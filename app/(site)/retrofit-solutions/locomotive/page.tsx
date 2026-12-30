@@ -8,88 +8,131 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/retrofitting/locomotive");
 
-/* ───────────────────────── CONTENT (B&W Wireframe) ───────────────────────── */
-
-type TitlePart = { text: string; accent?: boolean };
+/* ───────────────────────── CONTENT (PDF Wireframe) ───────────────────────── */
 
 const content = {
   hero: {
-    eyebrow: "Retrofitting · Locomotives",
-    title: "Locomotive Dual Fuel System",
-    text: "Diesel + CNG/LNG dual fuel technology for locomotives.",
-  },
-
-  /* Section 2: Who We Are */
-  about: {
-    eyebrow: "Who we are",
-    title: "Alternative Fuel Expertise",
-    text: "Shigan Techsolutions Private Limited specializes in the retro-fitment of in-use diesel vehicles and equipment to operate on alternative fuels such as CNG, LNG and Hydrogen.",
+    eyebrow: "SHIGAN TECHSOLUTIONS · LOCOMOTIVE",
+    title: "Dual Fuel Conversion for Diesel Locomotives",
+    text: "Diesel locomotives retro-fitted to run on CNG or LNG along with diesel.",
     image: "/images/retrofit/locomotive/hero.jpg",
-    imageAlt: "Locomotive fitted with a dual-fuel diesel + LNG kit",
+    imageAlt: "Diesel locomotive fitted with a dual-fuel CNG/LNG conversion system",
   },
 
-  /* Section 3: Built for Railway Locomotives */
-  capabilities: {
-    eyebrow: "Locomotive Dual Fuel Capabilities",
-    title: "Built for Railway Locomotives",
-    items: [
+  /* ── How the Engine Takes Gas (4 steps) ── */
+  howItWorks: {
+    title: "How the Engine Takes Gas",
+    sub: "Gas is added to the diesel engine; ignition is by diesel injection.",
+    steps: [
       {
-        icon: "cylinder" as IconName,
-        title: "High-pressure fuel systems",
-        text: "Store and supply CNG or LNG to the engine.",
+        n: "01",
+        title: "Admit",
+        text: "Gas enters the common intake manifold.",
       },
       {
-        icon: "clipboardCheck" as IconName,
-        title: "Railway compliance",
-        text: "Conversion work aligned with railway requirements.",
+        n: "02",
+        title: "Proportion",
+        text: "The gas share is controlled electronically.",
       },
       {
-        icon: "cog" as IconName,
-        title: "Pilot injection logic",
-        text: "A small diesel injection ignites the gas in the engine.",
+        n: "03",
+        title: "Ignite",
+        text: "Diesel fuel injection ignites the mixture.",
+      },
+      {
+        n: "04",
+        title: "Fall back",
+        text: "Auto-switch to diesel on any malfunction.",
       },
     ],
   },
 
-  /* Section 4: Milestones */
-  milestones: {
-    eyebrow: "Locomotive Milestones",
-    title: "Pioneering India's Dual Fuel Locomotives",
-    items: [
+  /* ── The 3-stop journey ── */
+  stops: [
+    {
+      n: "1",
+      total: "3",
+      title: "It Starts in the Tank",
+      image: "/images/retrofit/locomotive/gallery-tank.jpg",
+      imageAlt: "LNG tank installed on board a locomotive",
+      intro: "LNG is stored cold on board, with safety devices on the tank.",
+      facts: [
+        { label: "Capacity", value: "More than 800 kg of LNG." },
+        { label: "Protection", value: "Low and high LNG pressure." },
+      ],
+    },
+    {
+      n: "2",
+      total: "3",
+      title: "Then Into the Engine",
+      image: "/images/retrofit/locomotive/engine.jpg",
+      imageAlt: "Cummins KTA-50 V-8 engine converted to diesel + CNG/LNG",
+      intro: "A Cummins KTA-50 V-8 (50 L, twin turbo) converted to Diesel + CNG/LNG.",
+      facts: [
+        { label: "Power", value: "1400 HP at 1800 RPM, same as base diesel." },
+        { label: "Diesel substitution", value: "40% overall." },
+        { label: "Protection", value: "Detonation, temperature and oil pressure." },
+        { label: "Fall back", value: "Auto-switch to diesel on any malfunction." },
+      ],
+    },
+    {
+      n: "3",
+      total: "3",
+      title: "Watched From the Cabin",
+      image: "/images/retrofit/locomotive/cabin.jpg",
+      imageAlt: "Dual-fuel gas system display in the locomotive cabin",
+      intro: "The dual fuel kit shows alarms and running engine parameters.",
+      facts: [
+        { label: "Live view", value: "Real-time monitoring, also remotely." },
+        { label: "Alerts", value: "Alarm and alert system." },
+        { label: "Records", value: "Data collection, storage and reports." },
+      ],
+    },
+  ],
+
+  /* ── Proven on Indian Rail ── */
+  rail: {
+    title: "Proven on Indian Rail",
+    sub: "Dual fuel locomotive work by Shigan.",
+    stats: [
+      { value: "6", label: "Diesel locomotives retro-fitted to CNG dual fuel." },
+      { value: "2", label: "Retro-fitted to LNG dual fuel." },
+      { value: "8", label: "More in the pipeline." },
       {
-        year: "2008",
-        title: "1st CNG Dual Fuel Locomotive Engine",
-        subtitle: "for Indian Railways.",
-        tag: "First",
-      },
-      {
-        year: "2022",
-        title: "1st LNG Dual Fuel Locomotive Engine",
-        subtitle: "for Indian Railways.",
-        tag: "First",
+        value: "2008 · 2022",
+        label: "India's first CNG and LNG dual fuel locomotive engines for Indian Railways.",
+        small: true,
       },
     ],
   },
 
-  /* Section 5: Photo Gallery */
-  gallery: {
-    eyebrow: "Locomotive Photo Gallery",
-    title: "Locomotive Conversion on the Ground",
-    images: [
+  /* ── Engineering Behind It ── */
+  engineering: {
+    title: "Engineering Behind It",
+    sub: "Calibration and development experience.",
+    items: [
       {
-        src: "/images/retrofit/locomotive/gallery-lng.jpg",
-        alt: "LNG dual-fuel locomotive engine decorated for launch",
+        value: "Two decades",
+        label: "Alternative fuel technologies for internal combustion engines.",
       },
       {
-        src: "/images/retrofit/locomotive/gallery-tank.jpg",
-        alt: "LNG tank and gas regulation system on a locomotive",
+        value: "25+ projects",
+        label: "Engine development projects completed.",
+      },
+      {
+        value: "Locomotive fuel systems",
+        label: "Development, calibration and component selection.",
+      },
+      {
+        value: "Service support",
+        label: "Over 30 trained service professionals across India.",
       },
     ],
   },
 
   cta: {
-    title: ["Ready to move", "your fleet to dual fuel?"],
-    text: "Tell us about your locomotives, routes and gas supply — we'll outline a pilot-to-fleet plan.",
+    title: ["Ready to convert", "your locomotives?"],
+    text: "Tell us about your fleet, routes and gas supply — we'll outline a pilot-to-fleet plan.",
     button: { label: "Talk to Our Experts", href: "/contact" },
     more: { label: "See all retrofit options", href: "/retrofit-solutions" },
   },
@@ -98,128 +141,156 @@ const content = {
 /* ───────────────────────── PAGE ───────────────────────── */
 
 export default function LocomotiveRetrofitPage() {
-  const { hero, about, capabilities, milestones, gallery, cta } = content;
+  const { hero, howItWorks, stops, rail, engineering, cta } = content;
 
   return (
     <>
+      {/* 1 ─ PAGE HERO */}
       <PageHero eyebrow={hero.eyebrow} title={hero.title} text={hero.text} />
 
-      {/* 1 ─ SECTION 2: ABOUT OUR LOCOMOTIVE WORK */}
-      <section id="about" className="scroll-mt-32 py-14">
-        <Container className="grid grid-cols-[1.1fr_1fr] items-center gap-10 max-[1020px]:grid-cols-1">
-          <div>
-            <Eyebrow>{about.eyebrow}</Eyebrow>
-            <h2 className="mt-3 mb-3 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold text-navy">
-              {about.title}
-            </h2>
-            <p className="max-w-[560px] text-[15px] leading-[1.7] text-muted">
-              {about.text}
-            </p>
-          </div>
+      {/* HERO IMAGE */}
+      <section className="bg-white py-8">
+        <Container>
           <figure className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={about.image}
-              alt={about.imageAlt}
-              className="h-[260px] w-full object-cover max-[620px]:h-[180px]"
-              loading="lazy"
+              src={hero.image}
+              alt={hero.imageAlt}
+              className="h-[320px] w-full object-cover max-[620px]:h-[200px]"
+              loading="eager"
             />
           </figure>
         </Container>
       </section>
 
-      {/* 2 ─ SECTION 3: BUILT FOR RAILWAY LOCOMOTIVES */}
-      <section id="capabilities" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      {/* 2 ─ HOW THE ENGINE TAKES GAS */}
+      <section className="py-14">
         <Container>
-          <div className="mb-8 text-center">
-            <Eyebrow>{capabilities.eyebrow}</Eyebrow>
-            <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold text-navy">
-              {capabilities.title}
-            </h2>
-          </div>
-          <div className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-1">
-            {capabilities.items.map((item) => (
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {howItWorks.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{howItWorks.sub}</p>
+
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {howItWorks.steps.map((step) => (
               <div
-                key={item.title}
-                className="rounded-2xl border border-line bg-white p-6 text-center shadow-card"
+                key={step.n}
+                className="rounded-xl border border-line bg-white p-5 shadow-sm"
               >
-                <span className="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-brand-soft text-[28px] text-brand">
-                  <Icon name={item.icon} />
+                <span className="block text-[11px] font-extrabold text-brand">
+                  {step.n}
                 </span>
-                <h3 className="mb-2 text-[18px] font-extrabold text-navy">{item.title}</h3>
-                <p className="text-[13.5px] leading-[1.55] text-muted">{item.text}</p>
+                <b className="mt-1 block text-[15px] font-extrabold text-navy">
+                  {step.title}
+                </b>
+                <p className="mt-2 text-[12.5px] leading-[1.45] text-muted">
+                  {step.text}
+                </p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 3 ─ SECTION 4: MILESTONES */}
-      <section id="milestones" className="scroll-mt-32 py-14">
+      {/* 3 ─ STOP 1 OF 3 / STOP 2 OF 3 / STOP 3 OF 3 */}
+      <section className="bg-[#f6f7fa] py-14">
         <Container>
-          <div className="mb-10 text-center">
-            <Eyebrow>{milestones.eyebrow}</Eyebrow>
-            <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold text-navy">
-              {milestones.title}
-            </h2>
-          </div>
-
-          <div className="relative">
-            <div
-              className="absolute top-[11px] right-0 left-0 h-[3px] bg-[#d7dce6] max-[900px]:hidden"
-              aria-hidden="true"
-            />
-            <ol className="grid grid-cols-2 gap-8 max-[900px]:grid-cols-1">
-              {milestones.items.map((m) => (
-                <li key={m.year} className="relative pt-10 max-[900px]:pt-0">
-                  <span
-                    className="absolute top-0 left-1/2 z-[2] size-[24px] -translate-x-1/2 rounded-full border-[5px] border-white bg-[#0b1432] shadow-[0_0_0_2px_#d7dce6] max-[900px]:hidden"
-                    aria-hidden="true"
+          <div className="grid gap-8">
+            {stops.map((stop, i) => (
+              <div
+                key={stop.n}
+                className={`grid items-center gap-8 rounded-2xl border border-line bg-white p-6 shadow-sm lg:grid-cols-2 ${
+                  i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
+                }`}
+              >
+                {/* Image */}
+                <figure className="overflow-hidden rounded-xl bg-[#eef1f6]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={stop.image}
+                    alt={stop.imageAlt}
+                    className="h-[280px] w-full object-cover max-[620px]:h-[200px]"
+                    loading="lazy"
                   />
-                  <div className="rounded-2xl border border-line bg-white p-6 text-center shadow-card">
-                    <span className="inline-block rounded-full bg-brand-soft px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[.08em] text-brand">
-                      {m.tag}
-                    </span>
-                    <b className="mt-2 block text-[32px] leading-none font-extrabold text-navy">
-                      {m.year}
-                    </b>
-                    <p className="mt-3 text-[15px] leading-[1.4] font-bold text-ink">
-                      {m.title}
-                    </p>
-                    <span className="mt-1 block text-[13px] font-semibold text-muted">
-                      {m.subtitle}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                </figure>
+
+                {/* Text */}
+                <div>
+                  <span className="inline-block rounded-full bg-brand-soft px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[.08em] text-brand">
+                    Stop {stop.n} of {stop.total}
+                  </span>
+                  <h3 className="mt-3 text-[clamp(20px,2.4vw,26px)] font-extrabold text-navy">
+                    {stop.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                    {stop.intro}
+                  </p>
+                  <ul className="mt-4 grid gap-2">
+                    {stop.facts.map((f) => (
+                      <li key={f.label} className="text-[13.5px] leading-[1.55]">
+                        <b className="font-extrabold text-navy">{f.label} · </b>
+                        <span className="text-muted">{f.value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* 4 ─ SECTION 5: PHOTO GALLERY */}
-      <section id="gallery" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      {/* 4 ─ PROVEN ON INDIAN RAIL */}
+      <section className="py-14">
         <Container>
-          <div className="mb-8 text-center">
-            <Eyebrow>{gallery.eyebrow}</Eyebrow>
-            <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold text-navy">
-              {gallery.title}
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 gap-6 max-[900px]:grid-cols-1">
-            {gallery.images.map((img) => (
-              <figure
-                key={img.src}
-                className="overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {rail.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{rail.sub}</p>
+
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {rail.stats.map((s) => (
+              <div
+                key={s.label}
+                className="rounded-xl border border-line bg-white p-5 shadow-sm"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="h-[320px] w-full object-cover max-[620px]:h-[220px]"
-                  loading="lazy"
-                />
-              </figure>
+                <b
+                  className={`block leading-[1.1] font-extrabold text-brand ${
+                    s.small ? "text-[22px]" : "text-[34px]"
+                  }`}
+                >
+                  {s.value}
+                </b>
+                <span className="mt-2 block text-[12.5px] leading-[1.45] text-muted">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 5 ─ ENGINEERING BEHIND IT */}
+      <section className="bg-[#f6f7fa] py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {engineering.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{engineering.sub}</p>
+
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {engineering.items.map((item) => (
+              <div
+                key={item.value}
+                className="rounded-xl border border-line bg-white p-5 shadow-sm"
+              >
+                <b className="block text-[17px] leading-[1.2] font-extrabold text-navy">
+                  {item.value}
+                </b>
+                <span className="mt-2 block text-[12.5px] leading-[1.5] text-muted">
+                  {item.label}
+                </span>
+              </div>
             ))}
           </div>
         </Container>
@@ -230,8 +301,8 @@ export default function LocomotiveRetrofitPage() {
         <Container>
           <div className="flex flex-wrap items-center gap-6 rounded-[22px] bg-[linear-gradient(100deg,#b80416,#e1061c_60%,#c4051a)] px-8 py-7 text-white shadow-[0_18px_40px_rgba(225,6,28,.28)] max-[900px]:justify-center max-[900px]:text-center">
             <div className="flex items-center gap-6 border-r border-white/30 pr-6 max-[900px]:border-0 max-[900px]:pr-0">
-              <Icon name="train" className="text-[58px] text-white/90" />
-              <h2 className="text-[clamp(24px,2.6vw,32px)] leading-[1.15] font-extrabold text-white">
+              <Icon name="train" className="text-[54px] text-white/90" />
+              <h2 className="text-[clamp(22px,2.4vw,30px)] leading-[1.15] font-extrabold text-white">
                 {cta.title[0]}
                 <br />
                 {cta.title[1]}

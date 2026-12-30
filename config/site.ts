@@ -40,16 +40,13 @@ export const nav: NavItem[] = [
     label: "Retrofit",
     href: "/retrofit-solutions",
     children: [
-      { label: "Automobile", href: "/retrofit-solutions/automobile" },
+      { label: "Automotive", href: "/retrofit-solutions/automobile" },
       { label: "Locomotive", href: "/retrofit-solutions/locomotive" },
       { label: "Marine", href: "/retrofit-solutions/marine" },
       { label: "Off-Highway", href: "/retrofit-solutions/off-highway" },
       { label: "Gensets", href: "/retrofit-solutions/gensets" },
 
-      { label: "Technology", href: "/retrofit-solutions/technology" },
-      { label: "Benefits", href: "/retrofit-solutions/benefits" },
-      { label: "Compliance", href: "/retrofit-solutions/compliance" },
-      { label: "Calculator", href: "/calculator" },
+   
     ],
   },
   {
@@ -98,7 +95,10 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
       { label: "About Us", href: "/about" },
       { label: "Savings Calculator", href: "/calculator" },
       { label: "Contact Us", href: "/contact" },
-      { label: "Careers", href: "#" },
+        { label: "Technology", href: "/retrofit-solutions/technology" },
+      { label: "Benefits", href: "/retrofit-solutions/benefits" },
+      { label: "Compliance", href: "/retrofit-solutions/compliance" },
+      { label: "Calculator", href: "/calculator" },
     ],
   },
   {

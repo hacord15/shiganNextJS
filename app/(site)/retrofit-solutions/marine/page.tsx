@@ -213,7 +213,6 @@ export default function MarineRetrofitPage() {
   } = content;
 
   const [activeOnboardTab, setActiveOnboardTab] = useState(0);
-  const [activeLayoutPart, setActiveLayoutPart] = useState(0);
   const [playing, setPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -394,15 +393,14 @@ export default function MarineRetrofitPage() {
         </Container>
       </section>
 
-      {/* 6 ─ WHERE DOES EVERYTHING FIT (INTERACTIVE PARTS + AUTOPLAY VIDEO) */}
+      {/* 6 ─ WHERE DOES EVERYTHING FIT (KIT COMPONENTS + AUTOPLAY VIDEO) */}
       <section className="py-14">
         <Container>
           <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
             {layout.title}
           </h2>
-          {/* <p className="mt-1 mb-5 text-[13.5px] text-muted">{layout.sub}</p> */}
 
-                    <div className="mb-6">
+          <div className="mb-6">
             <b className="mb-2.5 block text-[13px] font-extrabold tracking-[.06em] text-navy uppercase">
               Kit components
             </b>
@@ -438,10 +436,11 @@ export default function MarineRetrofitPage() {
               Your browser does not support the video tag.
             </video>
 
+            {/* Start / Stop button — bottom-right */}
             <button
               type="button"
               onClick={togglePlay}
-              className="absolute bottom-4 left-4 z-10 rounded-full bg-brand px-5 py-2 text-[12.5px] font-extrabold text-white shadow-lg transition-colors hover:bg-brand-d"
+              className="absolute right-4 bottom-4 z-10 rounded-full bg-brand px-5 py-2 text-[12.5px] font-extrabold text-white shadow-lg transition-colors hover:bg-brand-d"
             >
               {playing ? "■ Stop" : "▶ Start"}
             </button>

@@ -187,7 +187,7 @@ export default function AutomotiveRetrofitPage() {
       <section id="converted" className="scroll-mt-32 bg-[#f6f7fa] py-14">
         <Container>
           <div className="mb-8 text-center">
-            <Eyebrow>{intro.eyebrow}</Eyebrow>
+            {/* <Eyebrow>{intro.eyebrow}</Eyebrow> */}
             <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold text-navy">
               {intro.h2}
             </h2>
