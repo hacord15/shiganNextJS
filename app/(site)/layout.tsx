@@ -1,7 +1,7 @@
 import FloatingActions from "@/components/FloatingActions";
 import Footer from "@/modules/footer";
 import Header from "@/modules/header";
-
+import QuickEnquiry from "@/modules/quick-enquiry/QuickEnquiry";
 /** Every page is server-rendered per request. (ISR instead? use `export const revalidate = 3600;`) */
 export const dynamic = "force-dynamic";
 
@@ -13,6 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main>{children}</main>
       <Footer />
       <FloatingActions />
+      <QuickEnquiry />
     </>
   );
 }

@@ -98,7 +98,6 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
       { label: "About Us", href: "/about" },
       { label: "Savings Calculator", href: "/calculator" },
       { label: "Contact Us", href: "/contact" },
-      { label: "Insights & Resources", href: "#" },
       { label: "Careers", href: "#" },
     ],
   },
@@ -115,8 +114,8 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
   },
 ];
 export const legalLinks: FooterLink[] = [
-  "Privacy Policy",
-  "Terms of Use",
-  "Cookie Policy",
-  "Sitemap",
-].map((label) => ({ label, href: "#" }));
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Use", href: "/terms-of-use" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Grievance Officer", href: "/privacy-policy#grievance-officer" },
+];

@@ -197,6 +197,8 @@ export const IMAGES = {
   "about.network.jhajjar": { src: "/images/about/network-jhajjar.jpg", alt: "Jhajjar planned electronics and EV components plant" },
   "about.network.panindia": { src: "/images/about/network-panindia.jpg", alt: "Pan-India service network" },
 
+  
+
 //about component images
   "about.comp.ecu":       { src: "/images/about/comp-ecu.jpg", alt: "ECU" },
 "about.comp.injectors": { src: "/images/about/comp-injectors.jpg", alt: "CNG Injectors" },

@@ -1,469 +1,591 @@
+"use client";
+
+import { useRef, useState } from "react";
 import AppLink from "@/components/ui/AppLink";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
-import { pageMetadata as seoMetadata } from "@/lib/seo";
-import { getImage } from "@/lib/images";
 
-export const metadata = seoMetadata("/retrofit-solutions/marine");
-
-/* ───────────────────────── CONTENT ───────────────────────── */
-
-type TitlePart = { text: string; accent?: boolean };
+/* ───────────────────────── CONTENT (PDF Wireframe) ───────────────────────── */
 
 const content = {
   hero: {
-    eyebrow: "Retrofitting · Marine",
-    title: "Dual-Fuel & Mono-Fuel for Vessels",
-    text: "Retrofit commercial and inland vessels to run on LNG or CNG — with full diesel fallback, class-approved safety systems and sea-trial validation.",
+    eyebrow: "SHIGAN TECHSOLUTIONS · MARINE",
+    title: "CNG / LNG Conversion for Fishing Trawlers & Boats",
+    text: "Running fishing boats on natural gas along with diesel: fuel options, safety and approvals.",
+    image: "/images/retrofit/marine/marinebanner.png",
+    imageAlt: "Fishing trawler docked at harbour with dual-fuel marine system",
   },
 
-  toc: [
-    { label: "Overview", href: "#overview" },
-    { label: "Dual vs Mono", href: "#compare" },
-    { label: "Vessel types", href: "#vessels" },
-    { label: "LNG storage", href: "#storage" },
-    { label: "Safety & Class", href: "#safety" },
-    { label: "Process", href: "#process" },
-    { label: "Projects", href: "#projects" },
-    { label: "Kit components", href: "#kit" },
-  ],
-
-  overview: {
-    eyebrow: "Marine retrofit overview",
-    title: [{ text: "Cleaner fuel for " }, { text: "working vessels", accent: true }] as TitlePart[],
-    text: "Marine retrofit converts existing diesel engines to run on LNG or CNG — cutting fuel cost and emissions while preserving operational flexibility. The system is engineered to class rules, with gas storage on deck, engine-room safety systems and sea-trial validation before handover.",
-    image: getImage("marine.overview"),
-    facts: [
-      { icon: "coins" as IconName, value: "Lower", label: "fuel cost vs marine diesel" },
-      { icon: "leaf" as IconName, value: "Cleaner", label: "SOx, NOx and CO₂ emissions" },
-      { icon: "shield" as IconName, value: "Class", label: "approved safety architecture" },
-      { icon: "ship" as IconName, value: "Flexible", label: "dual-fuel diesel fallback" },
+  whyGas: {
+    title: "Why Switch Your Boat to Gas?",
+    sub: "Safer ignition, cleaner burning and lower operating cost.",
+    stats: [
+      {
+        value: "540 °C",
+        label: "Auto-ignition temperature of natural gas. Diesel: 210 °C.",
+      },
+      { value: "No lead", label: "Natural gas is also sulphur free." },
+      { value: "Less GHG", label: "Lower greenhouse gas emissions." },
+      { value: "Engine life", label: "Non-corrosive, so components last longer." },
     ],
   },
 
-  compare: {
-    eyebrow: "Dual vs mono fuel",
-    title: [{ text: "Two options, " }, { text: "one engine", accent: true }] as TitlePart[],
-    text: "Choose dual-fuel where gas supply or route certainty varies; choose mono-fuel where the vessel operates on fixed routes with reliable LNG/CNG bunkering.",
-    dual: {
-      title: "Dual-fuel (diesel + LNG/CNG)",
-      points: [
-        "Gas displaces a large share of diesel",
-        "Instant switch to 100% diesel",
-        "Minimal changes to the original engine",
-        "Best for mixed routes and uncertain bunkering",
-      ],
+  fuelChoice: {
+    title: "Short Trip or Deep Sea?",
+    sub: "Your trip length decides the fuel.",
+    cng: {
+      label: "CNG",
+      text: "Cylinders at 200–250 bar. For day boats, gill-netters and smaller trawlers on 1–3 day trips.",
+      image: "/images/retrofit/marine/CNGboat.png",
+      imageAlt: "CNG cylinders installed on a small fishing trawler",
+      active: false,
     },
-    mono: {
-      title: "Mono-fuel (LNG/CNG only)",
-      points: [
-        "Runs entirely on gas",
-        "Highest fuel-cost saving potential",
-        "Simpler operation — one fuel",
-        "Needs reliable gas bunkering along the route",
-      ],
+    lng: {
+      label: "LNG",
+      text: "Cryogenic tank at −162 °C. For mid and large trawlers, purse seiners and deep-sea boats on 7–20 day trips.",
+      image: "/images/retrofit/marine/LNGboat.png",
+      imageAlt: "Cryogenic LNG tank installed on a deep-sea trawler",
+      active: false,
     },
   },
 
-  vessels: {
-    eyebrow: "Vessel types",
-    title: [{ text: "Built for " }, { text: "commercial fleets", accent: true }] as TitlePart[],
-    text: "Our marine retrofit programme covers a wide range of working vessels and engine configurations.",
-    image: getImage("marine.vessels"),
-    items: [
-      { icon: "ship" as IconName, title: "Inland cargo", text: "Barges and inland cargo vessels on fixed river routes." },
-      { icon: "ship" as IconName, title: "Coastal vessels", text: "Coastal cargo and supply vessels with regular bunkering." },
-      { icon: "ship" as IconName, title: "Harbour craft", text: "Tugs, pilot boats and harbour support craft." },
-      { icon: "ship" as IconName, title: "Passenger ferries", text: "Ferries and passenger vessels on scheduled routes." },
+  onboard: {
+    title: "What Changes On Board?",
+    sub: "Storage, weight, range and refuelling compared.",
+    tabs: [
+      {
+        label: "Storage",
+        cng: "Cylinders at 200–250 bar.",
+        lng: "Insulated cryogenic tank at −162 °C.",
+      },
+      { label: "Weight", cng: "Heavier storage.", lng: "Lighter storage." },
+      {
+        label: "Range",
+        cng: "Less energy per volume.",
+        lng: "About 3 times CNG, so more range per tank.",
+      },
+      {
+        label: "Refuelling",
+        cng: "Mobile cascade or jetty dispenser.",
+        lng: "Tanker to jetty, or harbour station.",
+      },
     ],
   },
 
-  storage: {
-    eyebrow: "LNG storage & bunkering",
-    title: [{ text: "On-board storage, " }, { text: "safe bunkering", accent: true }] as TitlePart[],
-    text: "LNG is stored in a vacuum-insulated tank on deck, vaporised and regulated before reaching the engine. Bunkering is planned around your route and port infrastructure.",
-    image: getImage("marine.storage"),
-    points: [
-      "Vacuum-insulated LNG tank mounted on deck, with approved supports and connections.",
-      "Vaporiser converts LNG to gas before regulation and injection.",
-      "Bunkering plan matched to route, port infrastructure and tank capacity.",
-      "Gas detection and ventilation engineered around the tank and engine room.",
-    ],
-  },
-
-  safety: {
-    eyebrow: "Safety & class approvals",
-    title: [{ text: "Engineered to " }, { text: "class rules", accent: true }] as TitlePart[],
-    text: "Gas on a vessel demands layered safety. Our systems are designed to class society requirements and validated through inspection and sea trials.",
-    image: getImage("marine.safety"),
-    items: [
-      { icon: "alert" as IconName, title: "Gas detection", text: "Sensors in the engine room and tank area flag leaks early." },
-      { icon: "toggle" as IconName, title: "Emergency shut-down", text: "Gas supply isolates automatically on detection or manual command." },
-      { icon: "cloud" as IconName, title: "Ventilation", text: "Engineered ventilation keeps gas concentrations within safe limits." },
-      { icon: "shield" as IconName, title: "Class approval", text: "Design, inspection and sea trials aligned to class society requirements." },
-    ],
-    badges: ["Class-aligned design", "Gas detection & ventilation", "Leak-tested on handover"],
-  },
-
-  process: {
-    eyebrow: "Process",
-    title: [{ text: "From feasibility to " }, { text: "sea trial", accent: true }] as TitlePart[],
-    text: "A structured conversion process with validation at every step.",
+  engine: {
+    title: "Your Diesel Engine, Now on Gas Too",
+    sub: "The existing engine stays. A small diesel injection ignites the gas.",
     steps: [
-      { icon: "search" as IconName, title: "1. Feasibility", text: "Vessel, route, bunkering and engine compatibility assessed.", image: getImage("marine.step.feasibility").src },
-      { icon: "wrench" as IconName, title: "2. Engineering", text: "Gas system, tank layout and safety architecture designed to class rules.", image: getImage("marine.step.engineering").src },
-      { icon: "cog" as IconName, title: "3. Installation", text: "Tank, vaporiser, gas valve unit, injectors and controls installed.", image: getImage("marine.step.installation").src },
-      { icon: "shield" as IconName, title: "4. Inspection", text: "Class inspection, leak tests and safety system validation.", image: getImage("marine.step.inspection").src },
-      { icon: "ship" as IconName, title: "5. Sea trial", text: "On-water trials confirming performance and fallback operation.", image: getImage("marine.step.seatrial").src },
+      { n: "01", title: "Mix", text: "Gas mixes with air in the intake." },
+      { n: "02", title: "Ignite", text: "Diesel injection ignites the mixture." },
+      { n: "03", title: "Control", text: "Gas quantity is controlled electronically." },
+      { n: "04", title: "Start and stop", text: "The engine starts and shuts down on diesel." },
     ],
   },
 
-  projects: {
-    eyebrow: "Project examples",
-    title: [{ text: "Proven in " }, { text: "real operations", accent: true }] as TitlePart[],
-    text: "Representative marine retrofit projects — replace with your own references as they complete.",
-    image: getImage("marine.projects"),
+  layout: {
+    title: "Where Does Everything Fit?",
+    sub: "Select a part to see its approximate place on the trawler.",
+    parts: [
+      "Gas storage",
+      "Vaporiser / regulator",
+      "Gas valve unit",
+      "Gas admission",
+      "Dual-fuel ECU",
+      "Gas detection",
+      "Vent mast",
+    ],
+    video: "/images/retrofit/marine/Shigan_Marine_Dual_Fuel.mp4",
+    videoPoster: "/images/retrofit/marine/trawler-layout.png",
+  },
+
+  globalVessels: {
+    title: "Natural Gas Vessels Around the World",
+    sub: "Projects by other organisations.",
+    images: [
+      {
+        src: "/images/retrofit/marine/Picture1.png",
+        alt: "Natural gas fishing vessel project",
+      },
+      {
+        src: "/images/retrofit/marine/Picture2.png",
+        alt: "LNG / dual-fuel vessel conversion project",
+      },
+    ],
+    items: [
+      { country: "NORWAY", title: "Libas", text: "LNG-powered fishing vessel." },
+      {
+        country: "ITALY · 2012",
+        title: "Porticello, Sicily",
+        text: "Dual-fuel fishing boats.",
+      },
+      {
+        country: "INDIA · KOCHI",
+        title: "ICAR-CIFT",
+        text: "LNG-diesel trawler pilot.",
+      },
+      {
+        country: "CHINA",
+        title: "Guangdong",
+        text: "Programme to convert inland vessels to LNG.",
+      },
+    ],
+  },
+
+  approvals: {
+    title: "Approvals Needed Before Sailing",
+    sub: "Required for a converted vessel.",
     items: [
       {
-        icon: "ship" as IconName,
-        title: "Inland cargo barge",
-        text: "Dual-fuel LNG conversion on a fixed-route barge, with bunkering at the home terminal.",
+        n: "01",
+        title: "Survey",
+        text: "Layout and stability.",
+        image: "/images/retrofit/marine/approval-survey.jpg",
+        imageAlt: "Surveyor checking layout and stability on a converted fishing vessel",
       },
       {
-        icon: "ship" as IconName,
-        title: "Harbour tug",
-        text: "Dual-fuel conversion retaining full diesel fallback for high-load tug operations.",
+        n: "02",
+        title: "Class",
+        text: "Indian Register of Shipping.",
+        image: "/images/retrofit/marine/approval-class.jpg",
+        imageAlt: "Class society inspection of the converted trawler",
       },
       {
-        icon: "ship" as IconName,
-        title: "Passenger ferry",
-        text: "LNG retrofit on a scheduled ferry route with dedicated bunkering.",
+        n: "03",
+        title: "Statutory",
+        text: "Fisheries records.",
+        image: "/images/retrofit/marine/approval-statutory.jpg",
+        imageAlt: "Fisheries registration records and documentation",
+      },
+      {
+        n: "04",
+        title: "Equipment",
+        text: "PESO approval.",
+        image: "/images/retrofit/marine/approval-peso.jpg",
+        imageAlt: "PESO-approved gas cylinders and fittings",
+      },
+      {
+        n: "05",
+        title: "Sea trial",
+        text: "Commissioning and crew training.",
+        image: "/images/retrofit/marine/approval-seatrial.jpg",
+        imageAlt: "Sea trial of a converted fishing trawler",
       },
     ],
   },
 
-  kit: {
-    eyebrow: "Kit components used",
-    title: [{ text: "Everything in the " }, { text: "kit", accent: true }] as TitlePart[],
-    text: "Eight component groups work together as one class-aligned system.",
-    image: getImage("marine.kit"),
-    groups: [
-      {
-        label: "Storage & supply",
-        tone: "bg-brand-soft text-brand",
-        items: [
-          { icon: "cylinder" as IconName, name: "LNG tank", text: "Vacuum-insulated tank mounted on deck.", image: getImage("marine.kit.tank").src },
-          { icon: "flame" as IconName, name: "Vaporiser", text: "Converts LNG to gas before regulation.", image: getImage("marine.kit.vaporiser").src },
-          { icon: "gauge" as IconName, name: "Gas valve unit", text: "Regulates and isolates gas supply to the engine.", image: getImage("marine.kit.gvu").src },
-        ],
-      },
-      {
-        label: "Engine & control",
-        tone: "bg-[#eaf3ff] text-[#1f6fd0]",
-        items: [
-          { icon: "fuel" as IconName, name: "Gas injectors", text: "Meter gas into the engine for dual-fuel operation.", image: getImage("marine.kit.injectors").src },
-          { icon: "cpu" as IconName, name: "Dual-fuel controller", text: "Balances gas/diesel ratio and manages fallback.", image: getImage("marine.kit.controller").src },
-        ],
-      },
-      {
-        label: "Safety",
-        tone: "bg-leaf-soft text-leaf",
-        items: [
-          { icon: "alert" as IconName, name: "Gas detectors", text: "Engine-room and tank-area leak detection.", image: getImage("marine.kit.detectors").src },
-          { icon: "cloud" as IconName, name: "Ventilation system", text: "Keeps gas concentrations within safe limits.", image: getImage("marine.kit.ventilation").src },
-          { icon: "toggle" as IconName, name: "Emergency shut-down valves", text: "Isolate gas flow automatically or manually.", image: getImage("marine.kit.shutdown").src },
-        ],
-      },
+  pilotPlan: {
+    title: "The Pilot Plan in Five Steps",
+    sub: "From harbour survey to sea trials.",
+    phases: [
+      { phase: "PHASE 1", title: "Survey", text: "Visit and study the boats.", highlight: false },
+      { phase: "PHASE 2", title: "Feasibility", text: "Choose CNG or LNG.", highlight: false },
+      { phase: "PHASE 3", title: "Design", text: "Layout and approvals.", highlight: false },
+      { phase: "PHASE 4", title: "Pilot", text: "Convert 1–2 boats.", highlight: true },
+      { phase: "PHASE 5", title: "Trials", text: "Test at sea and record data.", highlight: false },
     ],
   },
 
   cta: {
-    title: ["Ready to retrofit", "your vessel?"],
-    text: "Tell us about your vessel, route and bunkering — we'll outline the right dual-fuel or mono-fuel path.",
+    title: ["Ready to convert", "your fishing vessel?"],
+    text: "Talk to our marine team about CNG/LNG options, approvals and pilot programmes.",
     button: { label: "Talk to Our Experts", href: "/contact" },
     more: { label: "See all retrofit options", href: "/retrofit-solutions" },
   },
 };
 
-/* ───────────────────────── HELPERS ───────────────────────── */
-
-function AccentTitle({ parts }: { parts: TitlePart[] }) {
-  return (
-    <>
-      {parts.map((p, i) => (
-        <span key={i} className={p.accent ? "text-brand" : undefined}>
-          {p.text}
-        </span>
-      ))}
-    </>
-  );
-}
-
-function Tick() {
-  return (
-    <span className="mt-0.5 grid size-[18px] flex-none place-items-center rounded-full bg-brand text-[11px] text-white">
-      <Icon name="check" />
-    </span>
-  );
-}
-
-function Connector() {
-  return (
-    <div className="flex flex-none items-center justify-center text-brand max-[900px]:py-1">
-      <Icon name="arrow" className="text-[24px] max-[900px]:rotate-90" />
-    </div>
-  );
-}
-
-function SectionHead({ eyebrow, title, text, center }: { eyebrow: string; title: TitlePart[]; text?: string; center?: boolean }) {
-  return (
-    <div className={`mb-8 ${center ? "text-center" : ""}`}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-3 mb-2 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold">
-        <AccentTitle parts={title} />
-      </h2>
-      {text && <p className={`text-[14.5px] leading-[1.6] text-muted ${center ? "mx-auto max-w-[560px]" : "max-w-[620px]"}`}>{text}</p>}
-    </div>
-  );
-}
-
 /* ───────────────────────── PAGE ───────────────────────── */
 
 export default function MarineRetrofitPage() {
-  const { hero, toc, overview, compare, vessels, storage, safety, process, projects, kit, cta } = content;
+  const {
+    hero,
+    whyGas,
+    fuelChoice,
+    onboard,
+    engine,
+    layout,
+    globalVessels,
+    approvals,
+    pilotPlan,
+    cta,
+  } = content;
+
+  const [activeOnboardTab, setActiveOnboardTab] = useState(0);
+  const [activeLayoutPart, setActiveLayoutPart] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play();
+      setPlaying(true);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  };
 
   return (
     <>
+      {/* 1 ─ PAGE HERO */}
       <PageHero eyebrow={hero.eyebrow} title={hero.title} text={hero.text} />
 
-      {/* on-this-page nav */}
-      <nav aria-label="On this page" className="sticky top-[68px] z-40 border-b border-line bg-white/90 backdrop-blur-[10px]">
-        <Container className="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
-          {toc.map((t) => (
-            <AppLink
-              key={t.href}
-              href={t.href}
-              className="transition-quick flex-none rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-semibold text-navy hover:border-brand hover:text-brand"
-            >
-              {t.label}
-            </AppLink>
-          ))}
-        </Container>
-      </nav>
-
-      {/* 1 ─ OVERVIEW */}
-      <section id="overview" className="scroll-mt-32 py-14">
-        <Container className="grid grid-cols-[1.1fr_1fr] items-center gap-10 max-[1020px]:grid-cols-1">
-          <div>
-            <Eyebrow>{overview.eyebrow}</Eyebrow>
-            <h2 className="mt-3 mb-3 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold">
-              <AccentTitle parts={overview.title} />
-            </h2>
-            <p className="max-w-[560px] text-[14.5px] leading-[1.7] text-muted">{overview.text}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-4 max-[520px]:grid-cols-1">
-            <figure className="col-span-2 overflow-hidden rounded-card border border-line bg-white shadow-card max-[520px]:col-span-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={overview.image.src} alt={overview.image.alt} className="h-[220px] w-full object-cover" loading="lazy" />
-            </figure>
-            {overview.facts.map((f) => (
-              <div key={f.value} className="rounded-card border border-line bg-white p-5 shadow-card">
-                <span className="mb-3 grid size-12 place-items-center rounded-full bg-brand-soft text-[24px] text-brand">
-                  <Icon name={f.icon} />
-                </span>
-                <b className="block text-[22px] leading-[1.15] font-extrabold text-brand">{f.value}</b>
-                <span className="text-[13px] leading-[1.4] text-muted">{f.label}</span>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 2 ─ DUAL VS MONO COMPARISON */}
-      <section id="compare" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      {/* HERO BANNER */}
+      <section className="bg-white py-8">
         <Container>
-          <SectionHead eyebrow={compare.eyebrow} title={compare.title} text={compare.text} />
-          <div className="grid grid-cols-2 gap-5 max-[900px]:grid-cols-1">
-            <div className="rounded-2xl border border-[#d9edd3] bg-[linear-gradient(135deg,#e8f6e2,#f6fbf3)] p-6 shadow-card">
-              <div className="mb-3 flex items-center gap-3">
-                <Icon name="leaf" className="text-[34px] text-[#0f5c2e]" />
-                <h3 className="text-[20px] text-[#0f5c2e]">{compare.dual.title}</h3>
-              </div>
-              <ul className="grid gap-2.5">
-                {compare.dual.points.map((p) => (
-                  <li key={p} className="flex gap-2.5 text-[13.5px] leading-[1.4] text-ink">
-                    <Tick />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-[#f6d3d0] bg-[linear-gradient(135deg,#fdeceb,#fff6f5)] p-6 shadow-card">
-              <div className="mb-3 flex items-center gap-3">
-                <Icon name="fuel" className="text-[34px] text-brand" />
-                <h3 className="text-[20px] text-brand">{compare.mono.title}</h3>
-              </div>
-              <ul className="grid gap-2.5">
-                {compare.mono.points.map((p) => (
-                  <li key={p} className="flex gap-2.5 text-[13.5px] leading-[1.4] text-ink">
-                    <Tick />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 3 ─ VESSEL TYPES */}
-      <section id="vessels" className="scroll-mt-32 py-14">
-        <Container>
-          <SectionHead eyebrow={vessels.eyebrow} title={vessels.title} text={vessels.text} />
-          <figure className="mb-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={vessels.image.src} alt={vessels.image.alt} className="h-[240px] w-full object-cover max-[620px]:h-[170px]" loading="lazy" />
+            <img
+              src={hero.image}
+              alt={hero.imageAlt}
+              className="h-[320px] w-full object-cover max-[620px]:h-[200px]"
+              loading="eager"
+            />
           </figure>
-          <div className="grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[520px]:grid-cols-1">
-            {vessels.items.map((v) => (
-              <div key={v.title} className="rounded-card border border-line bg-white p-5 shadow-card">
-                <span className="mb-3 grid size-12 place-items-center rounded-full bg-brand-soft text-[24px] text-brand">
-                  <Icon name={v.icon} />
+        </Container>
+      </section>
+
+      {/* 2 ─ WHY SWITCH */}
+      <section className="py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {whyGas.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{whyGas.sub}</p>
+
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {whyGas.stats.map((s) => (
+              <div
+                key={s.value}
+                className="rounded-xl border border-line bg-white p-5 shadow-sm"
+              >
+                <b className="block text-[22px] leading-[1.15] font-extrabold text-navy">
+                  {s.value}
+                </b>
+                <span className="mt-2 block text-[12.5px] leading-[1.45] text-muted">
+                  {s.label}
                 </span>
-                <h3 className="mb-1.5 text-[16px]">{v.title}</h3>
-                <p className="text-[13px] leading-[1.55] text-muted">{v.text}</p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 4 ─ LNG STORAGE & BUNKERING */}
-      <section id="storage" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      {/* 3 ─ SHORT TRIP OR DEEP SEA */}
+      <section className="bg-[#f6f7fa] py-14">
         <Container>
-          <SectionHead eyebrow={storage.eyebrow} title={storage.title} text={storage.text} />
-          <figure className="mb-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={storage.image.src} alt={storage.image.alt} className="h-[240px] w-full object-cover max-[620px]:h-[170px]" loading="lazy" />
-          </figure>
-          <ul className="grid gap-3 rounded-2xl border border-line bg-white p-6 shadow-card">
-            {storage.points.map((p) => (
-              <li key={p} className="flex gap-2.5 text-[14px] leading-[1.55] text-ink">
-                <Tick />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {fuelChoice.title}
+          </h2>
+          <p className="mt-1 mb-5 text-[13.5px] text-muted">{fuelChoice.sub}</p>
 
-      {/* 5 ─ SAFETY & CLASS APPROVALS */}
-      <section id="safety" className="scroll-mt-32 py-14">
-        <Container>
-          <SectionHead eyebrow={safety.eyebrow} title={safety.title} text={safety.text} />
-          <figure className="mb-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={safety.image.src} alt={safety.image.alt} className="h-[240px] w-full object-cover max-[620px]:h-[170px]" loading="lazy" />
-          </figure>
-          <div className="grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[520px]:grid-cols-1">
-            {safety.items.map((s) => (
-              <div key={s.title} className="rounded-card border border-line bg-white p-5 shadow-card">
-                <span className="mb-3 grid size-12 place-items-center rounded-full bg-brand-soft text-[24px] text-brand">
-                  <Icon name={s.icon} />
-                </span>
-                <h3 className="mb-1.5 text-[16px]">{s.title}</h3>
-                <p className="text-[13px] leading-[1.55] text-muted">{s.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-[#1e2a3a] px-7 py-5 text-white">
-            <Icon name="shield" className="text-[40px] text-brand" />
-            {safety.badges.map((b) => (
-              <span key={b} className="flex items-center gap-2.5 text-[13.5px] font-semibold">
-                <span className="grid size-[26px] flex-none place-items-center rounded-full bg-[#2ecc71] text-[16px] text-white">
-                  <Icon name="check" />
-                </span>
-                {b}
-              </span>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 6 ─ PROCESS WITH SEA TRIAL */}
-      <section id="process" className="scroll-mt-32 bg-[#f6f7fa] py-14">
-        <Container>
-          <SectionHead eyebrow={process.eyebrow} title={process.title} text={process.text} />
-          <ol className="grid grid-cols-5 gap-5 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
-            {process.steps.map((s, i) => (
-              <li key={s.title} className="relative pt-7">
-                <span className="absolute top-0 left-1/2 z-[1] grid size-[60px] -translate-x-1/2 place-items-center rounded-full bg-brand-soft text-[28px] text-brand shadow-[0_6px_16px_rgba(225,6,28,.12)]">
-                  <Icon name={s.icon} />
-                </span>
-                <div className="h-full overflow-hidden rounded-xl bg-white text-center shadow-card">
+          <div className="grid grid-cols-2 gap-5 max-[800px]:grid-cols-1">
+            {[fuelChoice.cng, fuelChoice.lng].map((f) => (
+              <div
+                key={f.label}
+                className={`overflow-hidden rounded-xl border shadow-sm ${
+                  f.active ? "border-[#081b44] bg-white" : "border-line bg-white/70"
+                }`}
+              >
+                <figure className="h-[210px] w-full overflow-hidden bg-[#eef1f6]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.image} alt={s.title} className="h-[110px] w-full object-cover" loading="lazy" />
-                  <div className="px-4 pt-4 pb-5">
-                    <h3 className="mb-2 text-[15px] leading-[1.25]">{s.title}</h3>
-                    <p className="text-[13px] leading-[1.4] text-muted">{s.text}</p>
-                  </div>
-                </div>
-                {i < process.steps.length - 1 && <Icon name="chevR" className="absolute top-1/2 -right-[19px] z-[2] text-[18px] text-brand max-[900px]:hidden" />}
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+                  <img
+                    src={f.image}
+                    alt={f.imageAlt}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </figure>
 
-      {/* 7 ─ PROJECT EXAMPLES */}
-      <section id="projects" className="scroll-mt-32 py-14">
-        <Container>
-          <SectionHead eyebrow={projects.eyebrow} title={projects.title} text={projects.text} />
-          <figure className="mb-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects.image.src} alt={projects.image.alt} className="h-[240px] w-full object-cover max-[620px]:h-[170px]" loading="lazy" />
-          </figure>
-          <div className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-1">
-            {projects.items.map((p) => (
-              <div key={p.title} className="rounded-card border border-line bg-white p-6 shadow-card">
-                <span className="mb-3 grid size-12 place-items-center rounded-full bg-brand-soft text-[24px] text-brand">
-                  <Icon name={p.icon} />
-                </span>
-                <h3 className="mb-2 text-[17px]">{p.title}</h3>
-                <p className="text-[13.5px] leading-[1.55] text-muted">{p.text}</p>
+                <div className="p-5">
+                  <span
+                    className={`inline-block rounded-md px-3.5 py-1 text-[12px] font-extrabold ${
+                      f.active
+                        ? "bg-[#081b44] text-white"
+                        : "border border-line bg-white text-navy"
+                    }`}
+                  >
+                    {f.label}
+                  </span>
+                  <p className="mt-3 text-[13.5px] leading-[1.55] text-navy">
+                    {f.text}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 8 ─ KIT COMPONENTS USED */}
-      <section id="kit" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      {/* 4 ─ WHAT CHANGES ON BOARD (INTERACTIVE TABS) */}
+      <section className="py-14">
         <Container>
-          <SectionHead eyebrow={kit.eyebrow} title={kit.title} text={kit.text} />
-          <figure className="mb-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={kit.image.src} alt={kit.image.alt} className="h-[240px] w-full object-cover max-[620px]:h-[170px]" loading="lazy" />
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {onboard.title}
+          </h2>
+          <p className="mt-1 mb-5 text-[13.5px] text-muted">{onboard.sub}</p>
+
+          <div className="mb-5 flex flex-wrap gap-2">
+            {onboard.tabs.map((tab, i) => (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => setActiveOnboardTab(i)}
+                className={`rounded-md px-4 py-1.5 text-[12px] font-bold shadow-sm transition-colors ${
+                  i === activeOnboardTab
+                    ? "bg-[#081b44] text-white"
+                    : "border border-line bg-white text-navy hover:border-brand hover:text-brand"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-line bg-white p-5 shadow-sm">
+            <div className="grid grid-cols-2 gap-6 max-[640px]:grid-cols-1">
+              <div>
+                <b className="block text-[14px] font-extrabold text-navy">CNG</b>
+                <p className="mt-1.5 text-[13.5px] leading-[1.55] text-muted">
+                  {onboard.tabs[activeOnboardTab].cng}
+                </p>
+              </div>
+              <div>
+                <b className="block text-[14px] font-extrabold text-navy">LNG</b>
+                <p className="mt-1.5 text-[13.5px] leading-[1.55] text-muted">
+                  {onboard.tabs[activeOnboardTab].lng}
+                </p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 5 ─ ENGINE STEPS */}
+      <section className="bg-[#f6f7fa] py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {engine.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{engine.sub}</p>
+
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {engine.steps.map((step) => (
+              <div
+                key={step.n}
+                className="rounded-xl border border-line bg-white p-5 shadow-sm"
+              >
+                <span className="block text-[11px] font-extrabold text-brand">
+                  {step.n}
+                </span>
+                <b className="mt-1 block text-[15px] font-extrabold text-navy">
+                  {step.title}
+                </b>
+                <p className="mt-2 text-[12.5px] leading-[1.45] text-muted">
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 6 ─ WHERE DOES EVERYTHING FIT (INTERACTIVE PARTS + AUTOPLAY VIDEO) */}
+      <section className="py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {layout.title}
+          </h2>
+          {/* <p className="mt-1 mb-5 text-[13.5px] text-muted">{layout.sub}</p> */}
+
+                    <div className="mb-6">
+            <b className="mb-2.5 block text-[13px] font-extrabold tracking-[.06em] text-navy uppercase">
+              Kit components
+            </b>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {layout.parts.map((part) => (
+                <li
+                  key={part}
+                  className="flex items-center gap-2 text-[13.5px] font-semibold text-navy"
+                >
+                  <span className="size-1.5 rounded-full bg-brand" />
+                  {part}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Edge-to-edge autoplay video */}
+          <figure className="relative overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+            <video
+              ref={videoRef}
+              className="block h-auto w-full object-contain"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={layout.videoPoster}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              aria-label="Fishing trawler layout showing gas storage, ECU, main engine and fish hold"
+            >
+              <source src={layout.video} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="absolute bottom-4 left-4 z-10 rounded-full bg-brand px-5 py-2 text-[12.5px] font-extrabold text-white shadow-lg transition-colors hover:bg-brand-d"
+            >
+              {playing ? "■ Stop" : "▶ Start"}
+            </button>
           </figure>
-          <div className="grid grid-cols-3 gap-5 max-[1020px]:grid-cols-1">
-            {kit.groups.map((g) => (
-              <div key={g.label} className="rounded-2xl border border-line bg-white p-5 shadow-card">
-                <span className={`mb-4 inline-block rounded-full px-3.5 py-1 text-[11.5px] font-extrabold tracking-[.08em] uppercase ${g.tone}`}>{g.label}</span>
-                <ul className="grid gap-4">
-                  {g.items.map((it) => (
-                    <li key={it.name} className="flex gap-3.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={it.image} alt={it.name} className="size-12 flex-none rounded-xl object-cover" loading="lazy" />
-                      <div>
-                        <b className="block text-[15px] text-navy">{it.name}</b>
-                        <span className="text-[13px] leading-[1.5] text-muted">{it.text}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+        </Container>
+      </section>
+
+      {/* 7 ─ GLOBAL VESSELS (FULL IMAGES — NO CROP) */}
+      <section className="bg-[#f6f7fa] py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {globalVessels.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{globalVessels.sub}</p>
+
+          {/* Two project images — full picture visible */}
+          <div className="mb-8 grid grid-cols-2 gap-5 max-[800px]:grid-cols-1">
+            {globalVessels.images.map((img) => (
+              <figure
+                key={img.src}
+                className="flex items-center justify-center overflow-hidden rounded-xl border border-line bg-white p-3 shadow-sm"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="h-auto max-h-[420px] w-full object-contain"
+                  loading="lazy"
+                />
+              </figure>
+            ))}
+          </div>
+
+          {/* Country cards */}
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {globalVessels.items.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-line bg-white p-5 shadow-sm"
+              >
+                <span className="block text-[10.5px] font-extrabold tracking-[.06em] text-brand uppercase">
+                  {item.country}
+                </span>
+                <b className="mt-1.5 block text-[14.5px] font-extrabold text-navy">
+                  {item.title}
+                </b>
+                <p className="mt-1.5 text-[12.5px] leading-[1.45] text-muted">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 8 ─ APPROVALS */}
+      <section className="py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {approvals.title}
+          </h2>
+          <p className="mt-1 mb-6 text-[13.5px] text-muted">{approvals.sub}</p>
+
+          <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {approvals.items.slice(0, 4).map((a) => (
+              <div
+                key={a.n}
+                className="overflow-hidden rounded-xl border border-line bg-white shadow-sm"
+              >
+                <figure className="h-[150px] w-full overflow-hidden bg-[#eef1f6]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={a.image}
+                    alt={a.imageAlt}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </figure>
+
+                <div className="p-5">
+                  <span className="block text-[10.5px] font-extrabold text-brand">
+                    {a.n}
+                  </span>
+                  <b className="mt-1 block text-[14px] font-extrabold text-navy">
+                    {a.title}
+                  </b>
+                  <p className="mt-1.5 text-[12px] text-muted">{a.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 05 full width with image */}
+          <div className="mt-4 grid grid-cols-[1fr_1.5fr] overflow-hidden rounded-xl border border-line bg-white shadow-sm max-[720px]:grid-cols-1">
+            <figure className="h-full min-h-[160px] w-full overflow-hidden bg-[#eef1f6]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={approvals.items[4].image}
+                alt={approvals.items[4].imageAlt}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </figure>
+            <div className="flex flex-col justify-center p-5">
+              <span className="block text-[10.5px] font-extrabold text-brand">
+                {approvals.items[4].n}
+              </span>
+              <b className="mt-1 block text-[15px] font-extrabold text-navy">
+                {approvals.items[4].title}
+              </b>
+              <p className="mt-1.5 text-[13px] text-muted">
+                {approvals.items[4].text}
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 9 ─ PILOT PLAN */}
+      <section className="bg-[#f6f7fa] py-14">
+        <Container>
+          <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
+            {pilotPlan.title}
+          </h2>
+          <p className="mt-1 mb-8 text-[13.5px] text-muted">{pilotPlan.sub}</p>
+
+          <div className="grid grid-cols-5 gap-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+            {pilotPlan.phases.map((p) => (
+              <div key={p.phase} className="pt-3">
+                <span
+                  className={`block border-t-[3px] pt-3 text-[10.5px] font-extrabold uppercase ${
+                    p.highlight
+                      ? "border-brand text-brand"
+                      : "border-[#081b44] text-[#081b44]"
+                  }`}
+                >
+                  {p.phase}
+                </span>
+                <b className="mt-1.5 block text-[15px] font-extrabold text-navy">
+                  {p.title}
+                </b>
+                <p className="mt-1 text-[12.5px] leading-[1.45] text-muted">
+                  {p.text}
+                </p>
               </div>
             ))}
           </div>
@@ -471,12 +593,12 @@ export default function MarineRetrofitPage() {
       </section>
 
       {/* CTA band */}
-      <section className="pt-2 pb-14">
+      <section className="py-14">
         <Container>
           <div className="flex flex-wrap items-center gap-6 rounded-[22px] bg-[linear-gradient(100deg,#b80416,#e1061c_60%,#c4051a)] px-8 py-7 text-white shadow-[0_18px_40px_rgba(225,6,28,.28)] max-[900px]:justify-center max-[900px]:text-center">
             <div className="flex items-center gap-6 border-r border-white/30 pr-6 max-[900px]:border-0 max-[900px]:pr-0">
-              <Icon name="ship" className="text-[58px] text-white/90" />
-              <h2 className="text-[clamp(24px,2.6vw,32px)] leading-[1.15] font-extrabold text-white">
+              <Icon name="ship" className="text-[54px] text-white/90" />
+              <h2 className="text-[clamp(22px,2.4vw,30px)] leading-[1.15] font-extrabold text-white">
                 {cta.title[0]}
                 <br />
                 {cta.title[1]}
@@ -484,11 +606,19 @@ export default function MarineRetrofitPage() {
             </div>
             <div className="max-w-[380px] flex-1">
               <p className="text-[14.5px] leading-[1.5] text-white/95">{cta.text}</p>
-              <AppLink href={cta.more.href} className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-white underline-offset-4 hover:underline">
+              <AppLink
+                href={cta.more.href}
+                className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-white underline-offset-4 hover:underline"
+              >
                 {cta.more.label} <Icon name="arrow" />
               </AppLink>
             </div>
-            <Button href={cta.button.href} variant="white" size="xl" className="!px-8 !text-[16px] font-extrabold">
+            <Button
+              href={cta.button.href}
+              variant="white"
+              size="xl"
+              className="!px-8 !text-[16px] font-extrabold"
+            >
               {cta.button.label} <Icon name="arrow" />
             </Button>
           </div>

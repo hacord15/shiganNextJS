@@ -47,6 +47,25 @@ export const pages = {
     description: "Shigan TechSolutions — retrofitting, fuel transformation and fire protection engineering.",
     og: "og.about",
   },
+  /* ───────────────────── Legal pages ───────────────────── */
+  "/privacy-policy": {
+    title: "Privacy Policy",
+    description:
+      "How Shigan TechSolutions collects, uses and protects your personal data under the DPDP Act, 2023.",
+    og: "og.about",
+  },
+  "/cookie-policy": {
+    title: "Cookie Policy",
+    description:
+      "How Shigan TechSolutions uses cookies and similar technologies on this website.",
+    og: "og.about",
+  },
+  "/terms-of-use": {
+    title: "Terms of Use",
+    description:
+      "The terms governing access to and use of the Shigan TechSolutions website.",
+    og: "og.about",
+  },
     "/retrofitting/automobile": {
     title: "Mono-Fuel CNG Conversion for Cars, Taxis, LCVs & 3-Wheelers",
     description: "Convert your car, taxi, LCV or 3-wheeler to run on CNG alone — approved kits, RTO support and lower running costs.",
