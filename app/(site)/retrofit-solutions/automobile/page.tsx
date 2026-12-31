@@ -1,3 +1,4 @@
+import RetrofitJourney360 from "@/components/retrofit/RetrofitJourney360";
 import AppLink from "@/components/ui/AppLink";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -280,6 +281,12 @@ export default function AutomotiveRetrofitPage() {
           </div>
         </Container>
       </section>
+
+<RetrofitJourney360
+  title={intro.stepsTitle}
+  steps={intro.steps}
+/>
+
 
       {/* 2 ─ BENEFITS */}
       <section id="benefits" className="scroll-mt-32 py-14">
