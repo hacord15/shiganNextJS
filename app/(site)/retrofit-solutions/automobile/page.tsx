@@ -204,7 +204,7 @@ export default function AutomotiveRetrofitPage() {
       <PageHero eyebrow={hero.eyebrow} title={hero.h1} text={hero.text} />
 
       {/* 1 ─ YOUR VEHICLE, CONVERTED */}
-      <section id="converted" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      {/* <section id="converted" className="scroll-mt-32 bg-[#f6f7fa] py-14">
         <Container>
           <div className="mb-8 text-center">
             <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold text-navy">
@@ -224,7 +224,7 @@ export default function AutomotiveRetrofitPage() {
 
           <figure className="mb-10 overflow-hidden rounded-[18px] border border-line bg-white shadow-card">
             <div className="relative h-[220px] w-full overflow-hidden sm:h-[280px] md:h-[340px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              
               <img
                 src={intro.image}
                 alt={intro.imageAlt}
@@ -239,7 +239,7 @@ export default function AutomotiveRetrofitPage() {
           </h3>
 
           <div className="grid grid-cols-2 gap-5 max-[900px]:grid-cols-1">
-            {/* YOUR CHOICES */}
+         
             <div className="rounded-2xl border border-line bg-white p-5 shadow-card">
               <span className="mb-4 inline-block text-[11.5px] font-extrabold uppercase tracking-[.1em] text-muted">
                 Your Choices
@@ -259,7 +259,7 @@ export default function AutomotiveRetrofitPage() {
               </div>
             </div>
 
-            {/* OUR ROLE */}
+        
             <div className="rounded-2xl border border-line bg-white p-5 shadow-card">
               <span className="mb-4 inline-block text-[11.5px] font-extrabold uppercase tracking-[.1em] text-brand">
                 Our Role
@@ -280,7 +280,7 @@ export default function AutomotiveRetrofitPage() {
             </div>
           </div>
         </Container>
-      </section>
+      </section> */}
 
 <RetrofitJourney360
   title={intro.stepsTitle}
