@@ -204,7 +204,7 @@ export default function AutomotiveRetrofitPage() {
       <PageHero eyebrow={hero.eyebrow} title={hero.h1} text={hero.text} />
 
       {/* 1 ─ YOUR VEHICLE, CONVERTED */}
-      {/* <section id="converted" className="scroll-mt-32 bg-[#f6f7fa] py-14">
+      <section id="converted" className="scroll-mt-32 bg-[#f6f7fa] py-14">
         <Container>
           <div className="mb-8 text-center">
             <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold text-navy">
@@ -233,7 +233,7 @@ export default function AutomotiveRetrofitPage() {
               />
             </div>
           </figure>
-
+ {/*
           <h3 className="mb-6 text-center text-[20px] font-extrabold text-navy">
             {intro.stepsTitle}
           </h3>
@@ -278,9 +278,9 @@ export default function AutomotiveRetrofitPage() {
                 ))}
               </div>
             </div>
-          </div>
+          </div> */}
         </Container>
-      </section> */}
+      </section>
 
 <RetrofitJourney360
   title={intro.stepsTitle}
