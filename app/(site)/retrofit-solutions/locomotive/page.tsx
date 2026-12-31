@@ -271,7 +271,7 @@ export default function LocomotiveRetrofitPage() {
       </section>
 
       {/* 5 ─ ENGINEERING BEHIND IT */}
-      <section className="bg-[#f6f7fa] py-14">
+      {/* <section className="bg-[#f6f7fa] py-14">
         <Container>
           <h2 className="text-[clamp(24px,2.8vw,32px)] font-extrabold text-navy">
             {engineering.title}
@@ -294,7 +294,7 @@ export default function LocomotiveRetrofitPage() {
             ))}
           </div>
         </Container>
-      </section>
+      </section> */}
 
       {/* CTA band */}
       <section className="py-14">

@@ -352,28 +352,7 @@ export default function AutomotiveRetrofitPage() {
           </div>
 
           {/* Heavy trailer highlight */}
-          <div className="grid grid-cols-[1fr_1.2fr] items-center gap-6 overflow-hidden rounded-2xl bg-[#1e2a3a] p-6 text-white shadow-card max-[900px]:grid-cols-1">
-            <figure className="overflow-hidden rounded-xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={proof.trailer.image}
-                alt="Heavy trailer converted to LNG"
-                className="h-[220px] w-full object-cover"
-                loading="lazy"
-              />
-            </figure>
-            <div>
-              <span className="inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.08em] text-white">
-                {proof.trailer.label}
-              </span>
-              <h3 className="mt-3 text-[20px] font-extrabold text-white">
-                {proof.trailer.title}
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.5] text-white/85">
-                <b className="text-[#ffb400]">{proof.trailer.stat}</b> {proof.trailer.text}
-              </p>
-            </div>
-          </div>
+         
         </Container>
       </section>
 
@@ -475,7 +454,7 @@ export default function AutomotiveRetrofitPage() {
           {/* 4 real OEM logos - Larger, open */}
           <div className="mb-10 flex flex-wrap items-center gap-8">
 
-            <Testimonials logosOnly />
+           
             {/* <span className="text-[12.5px] font-extrabold uppercase tracking-[.08em] text-muted">
               Trusted by:
             </span>
@@ -516,10 +495,12 @@ export default function AutomotiveRetrofitPage() {
             ))}
           </div>
 
+           <Testimonials logosOnly />
+
           {/* Manesar Plant Card */}
-          <div className="grid grid-cols-[1fr_1.2fr] items-center gap-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card max-[900px]:grid-cols-1">
+          {/* <div className="grid grid-cols-[1fr_1.2fr] items-center gap-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card max-[900px]:grid-cols-1">
             <figure className="h-full min-h-[220px] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            
               <img
                 src={components.plant.image}
                 alt="Manesar plant"
@@ -531,14 +512,12 @@ export default function AutomotiveRetrofitPage() {
               <span className="inline-block rounded-full bg-navy px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.08em] text-white">
                 {components.plant.badge}
               </span>
-              {/* <h3 className="mt-3 text-[22px] font-extrabold text-navy">
-                {components.plant.title}
-              </h3> */}
+           
               <p className="mt-2 text-[14.5px] leading-[1.6] text-muted">
                 {components.plant.text}
               </p>
             </div>
-          </div>
+          </div> */}
         </Container>
       </section>
     </>
