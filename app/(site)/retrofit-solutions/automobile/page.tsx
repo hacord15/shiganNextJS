@@ -23,7 +23,7 @@ const content = {
   intro: {
     eyebrow: "Your vehicle, converted",
     h2: "CNG and LNG Conversion for Your Fleet",
-    chips: ["Trucks","Buses", "Heavy Trailers"],
+    chips: ["Trucks", "Buses", "Heavy Trailers"],
     image: "/images/retrofit/automobile/suits-banner.png",
     imageAlt: "Buses, trucks and heavy trailers converted to CNG and LNG",
     stepsTitle: "From Diesel to Natural Gas in Four Steps",
@@ -59,10 +59,30 @@ const content = {
     eyebrow: "Benefits",
     h2: "How Much Could I Save Without Losing Power?",
     stats: [
-      { value: "25–35%", label: "lower operating costs" },
-      { value: "10%", label: "better CNG fuel efficiency" },
-      { value: "15%", label: "better LNG fuel efficiency" },
-      { value: "Same as diesel", label: "Power and torque" },
+      {
+        value: "25–35%",
+        label: "Lower operating costs",
+        image: "/images/retrofit/automobile/benefit-cost.jpg",
+        imageAlt: "Diesel vs CNG/LNG operating cost comparison",
+      },
+      {
+        value: "10%",
+        label: "Better CNG fuel efficiency",
+        image: "/images/retrofit/automobile/benefit-cng.jpg",
+        imageAlt: "CNG fuel efficiency improvement",
+      },
+      {
+        value: "15%",
+        label: "Better LNG fuel efficiency",
+        image: "/images/retrofit/automobile/benefit-lng.jpg",
+        imageAlt: "LNG fuel efficiency improvement",
+      },
+      {
+        value: "Same as diesel",
+        label: "Power and torque",
+        image: "/images/retrofit/automobile/benefit-power.jpg",
+        imageAlt: "Same power and torque as diesel",
+      },
     ],
     points: [
       "Lower maintenance costs",
@@ -76,7 +96,7 @@ const content = {
 
   proof: {
     eyebrow: "Proof of service",
-    h2: "Which Fleets Have Made the Switch?",
+    h2: "Our Retrofit Experience in Numbers",
     stats: [
       { value: "400+", label: "Buses and trucks converted through dealers" },
       { value: "170+", label: "CNG models with type approval" },
@@ -167,7 +187,6 @@ const content = {
     ],
     plant: {
       badge: "MANESAR PLANT",
-      // title: "Manesar plant",
       text: "Our Manesar plant produces fuel system components for both new vehicles and retrofits.",
       image: "/images/about/network-manesar.jpg",
     },
@@ -187,7 +206,6 @@ export default function AutomotiveRetrofitPage() {
       <section id="converted" className="scroll-mt-32 bg-[#f6f7fa] py-14">
         <Container>
           <div className="mb-8 text-center">
-            {/* <Eyebrow>{intro.eyebrow}</Eyebrow> */}
             <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-extrabold text-navy">
               {intro.h2}
             </h2>
@@ -277,12 +295,22 @@ export default function AutomotiveRetrofitPage() {
             {benefits.stats.map((s) => (
               <div
                 key={s.label}
-                className="rounded-2xl border border-line bg-white p-6 shadow-card"
+                className="flex flex-col items-center rounded-2xl border border-line bg-white px-4 py-6 text-center shadow-card"
               >
                 <b className="block text-[28px] leading-[1.1] font-extrabold text-brand">
                   {s.value}
                 </b>
-                <span className="mt-1.5 block text-[13.5px] font-semibold text-muted">
+
+                {/* Open image — no wrapper/border */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  className="my-4 h-[120px] w-auto max-w-full object-contain"
+                  loading="lazy"
+                />
+
+                <span className="block text-[13.5px] font-semibold text-navy">
                   {s.label}
                 </span>
               </div>
@@ -304,7 +332,6 @@ export default function AutomotiveRetrofitPage() {
               ))}
             </ul>
           </div>
-          {/* <p className="mt-4 text-[12px] italic text-muted">{benefits.note}</p> */}
         </Container>
       </section>
 
@@ -350,9 +377,6 @@ export default function AutomotiveRetrofitPage() {
               </div>
             ))}
           </div>
-
-          {/* Heavy trailer highlight */}
-         
         </Container>
       </section>
 
@@ -451,30 +475,7 @@ export default function AutomotiveRetrofitPage() {
             <p className="text-[14.5px] leading-[1.65] text-muted">{components.text}</p>
           </div>
 
-          {/* 4 real OEM logos - Larger, open */}
-          <div className="mb-10 flex flex-wrap items-center gap-8">
-
-           
-            {/* <span className="text-[12.5px] font-extrabold uppercase tracking-[.08em] text-muted">
-              Trusted by:
-            </span>
-            {components.oems.map((oem) => (
-              <div
-                key={oem.name}
-                className="flex h-[72px] items-center justify-center"
-              >
-               
-                <img
-                  src={oem.src}
-                  alt={oem.name}
-                  className="max-h-[56px] w-auto max-w-[160px] object-contain"
-                  loading="lazy"
-                />
-              </div>
-            ))} */}
-          </div>
-
-          {/* Component images - Open, bigger */}
+          {/* Component images — open, larger */}
           <div className="mb-10 grid grid-cols-3 gap-8 max-[1020px]:grid-cols-2 max-[620px]:grid-cols-1">
             {components.items.map((it) => (
               <div
@@ -495,29 +496,7 @@ export default function AutomotiveRetrofitPage() {
             ))}
           </div>
 
-           <Testimonials logosOnly />
-
-          {/* Manesar Plant Card */}
-          {/* <div className="grid grid-cols-[1fr_1.2fr] items-center gap-6 overflow-hidden rounded-2xl border border-line bg-white shadow-card max-[900px]:grid-cols-1">
-            <figure className="h-full min-h-[220px] overflow-hidden">
-            
-              <img
-                src={components.plant.image}
-                alt="Manesar plant"
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
-            </figure>
-            <div className="p-6 max-[900px]:pt-0">
-              <span className="inline-block rounded-full bg-navy px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.08em] text-white">
-                {components.plant.badge}
-              </span>
-           
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-muted">
-                {components.plant.text}
-              </p>
-            </div>
-          </div> */}
+          <Testimonials logosOnly />
         </Container>
       </section>
     </>
